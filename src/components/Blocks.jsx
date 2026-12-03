@@ -358,7 +358,7 @@ export function WorkCases({ items = PROJECTS.slice(0, 3), label = UI.results, ti
                   <span className={'case__reel' + (p.video ? ' case__reel--video' : p.previewStill ? ' case__reel--still' : '')} aria-hidden="true">
                     {p.video
                       ? <video src={p.video} poster={p.img} muted loop playsInline preload="metadata" />
-                      : <img src={p.preview} alt="" loading="lazy" decoding="async" />}
+                      : <img src={p.preview} alt={p.previewAlt} loading="lazy" decoding="async" />}
                   </span>
                 )}
               </div>
@@ -505,9 +505,9 @@ export function Lab({ items = ARTICLES }) {
           const [w, h] = LAB_SIZE[i % LAB_SIZE.length];
           return (
             <TLink className="lab-card fade-up" key={a.slug} to={articleUrl(a)} style={{ width: w }} data-cursor="view">
-              <div className="media lab-card__media" style={{ height: h, background: a.bg }}><img src={articleImage(a)} alt="" width="1200" height="1200" loading="lazy" decoding="async" /></div>
+              <div className="media lab-card__media" style={{ height: h, background: a.bg }}><img src={articleImage(a)} alt={a.imageAlt} width="1200" height="1200" loading="lazy" decoding="async" /></div>
               {/* mobile only: a compact tile with the same illustration */}
-              <span className="lab-card__tile" style={{ background: a.bg, color: isDark(a.bg) ? '#fff' : '#000' }} aria-hidden="true"><img src={articleImage(a)} alt="" width="68" height="68" loading="lazy" decoding="async" /><b>{String(i + 1).padStart(2, '0')}</b></span>
+              <span className="lab-card__tile" style={{ background: `${a.bg} url(${articleImage(a)}) center / contain no-repeat`, color: isDark(a.bg) ? '#fff' : '#000' }} aria-hidden="true"><b>{String(i + 1).padStart(2, '0')}</b></span>
               <div className="lab-card__txt"><h3>{a.title}</h3><small>{a.tags.slice(0, 2).join(' · ')} · {fmt(UI.minRead, { n: readMinutes(a) })}</small></div>
               <span className="lab-card__go flip" aria-hidden="true">→</span>
             </TLink>

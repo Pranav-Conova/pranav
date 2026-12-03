@@ -391,7 +391,6 @@ html.lenis{scroll-behavior:auto}
   .lab-card:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
   .lab-card .media{display:none}
   .lab-card__tile{display:grid;place-items:center;position:relative;flex:none;width:4.25rem;height:4.25rem;border-radius:.9rem;overflow:hidden;font-size:1.7rem;line-height:1}
-  .lab-card__tile img{width:100%;height:100%;object-fit:contain}
   .lab-card__tile b{position:absolute;top:.25rem;left:.25rem;padding:.12rem .22rem;border-radius:.25rem;background:#000;color:#fff;font:400 .62rem/1 var(--font-heading)}
   .lab-card__txt{flex:1;min-width:0;gap:.35rem;order:0}
   .lab-card__txt small{order:-1;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

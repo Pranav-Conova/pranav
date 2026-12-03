@@ -14,6 +14,7 @@ export const ARTICLES = [
   {
     slug: 'signify-phone-presentation-remote-webrtc-hand-gestures',
     bg: '#ed4025', glyph: '✋',
+    imageAlt: 'Illustration: a slide reading “Next slide”, a phone used as a laser pointer and a webcam tracking the joints of a hand',
     title: 'How Signify (ppt-remote) works: hand gestures and a phone laser pointer for your slides',
     seoTitle: 'How Signify Works: Gesture & Phone Slide Remote | Pranav T',
     description: 'How ppt-remote, formerly Signify 2.0, turns a webcam into a gesture clicker and a phone into a laser pointer, using MediaPipe, WebRTC and a small Go server.',
@@ -93,6 +94,7 @@ export const ARTICLES = [
   {
     slug: 'video-reverse-engineer-viral-edit-to-code',
     bg: '#d3ff43', glyph: '🎬',
+    imageAlt: 'Illustration: a film strip, an edit timeline with the detected cuts and the edit rebuilt as code',
     title: 'How I reverse-engineer a viral video edit into code, cut by cut',
     seoTitle: 'Reverse-Engineer a Viral Video Edit into Code | Pranav T',
     description: 'How Video Reverse Engineer turns a TikTok, Reel or trailer into a beat-synced timeline of every cut, zoom and caption, then re-renders it with your clips.',
@@ -158,6 +160,7 @@ export const ARTICLES = [
   {
     slug: 'time-aware-rag-indian-gst-law',
     bg: '#f197ea', glyph: '🧠', // home card colour and icon
+    imageAlt: 'Illustration: three versions of a rule on a timeline, a pin on one date and an answer citing version 2',
     title: 'Time-aware RAG: how I built AsOf to answer “what was the GST rule on date X?”',
     seoTitle: 'Time-Aware RAG for Indian GST Law: How AsOf Works | Pranav T',
     description: 'Standard RAG often returns the wrong version of a changing law. How AsOf makes time part of retrieval with PostgreSQL date ranges and hybrid search.',
@@ -222,6 +225,7 @@ export const ARTICLES = [
   {
     slug: 'websocket-kubernetes-redis-pubsub',
     bg: '#d3ff43', glyph: '🔌',
+    imageAlt: 'Illustration: three Kubernetes pods linked through Redis Pub/Sub to three browser windows',
     title: 'Why WebSocket responses disappear in Kubernetes, and how Redis Pub/Sub fixes it',
     seoTitle: 'WebSockets on Kubernetes: Redis Pub/Sub Fix | Pranav T',
     description: 'A WebSocket lives on one pod, but the next request can hit another. Why responses vanish on Kubernetes, and how Redis Pub/Sub routes them back.',
@@ -296,6 +300,7 @@ async def publish_result(user_id, payload):
   {
     slug: 'do-kubernetes-pods-have-their-own-kernel',
     bg: '#6130eb', glyph: '🐧',
+    imageAlt: 'Illustration: three pods with containers sitting on one shared Linux kernel, above the node',
     title: 'Do Kubernetes pods have their own Linux kernel? No, and here’s why',
     seoTitle: 'Do Kubernetes Pods Have Their Own Kernel? | Pranav T',
     description: 'Every container shares the host kernel. How namespaces and cgroups make pods feel like separate machines, and what that means for speed and security.',

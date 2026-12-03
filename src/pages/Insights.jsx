@@ -34,7 +34,7 @@ export default function Insights({ need, setNeed }) {
               <li key={a.slug}>
                 <TLink to={articleUrl(a)} className="ins-card" data-cursor="view">
                   <span className="ins-card__media" style={{ aspectRatio: SHAPES[i % SHAPES.length], background: a.bg }}>
-                    <img className="ins-card__art" src={articleImage(a)} alt="" width="1200" height="1200" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                    <img className="ins-card__art" src={articleImage(a)} alt={a.imageAlt} width="1200" height="1200" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
                     <time className="ins-card__date" dateTime={a.date}>{shortDate(a.date)}</time>
                   </span>
                   <span className="ins-card__by"><img src={LINKS.avatar} alt="" width="32" height="32" loading="lazy" />Pranav T · {fmt(UI.minRead, { n: readMinutes(a) })}</span>

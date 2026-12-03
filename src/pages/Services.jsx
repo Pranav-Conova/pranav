@@ -88,7 +88,7 @@ export default function Services({ need, setNeed }) {
                 </TLink>
               </div>
               <div className="media svc-detail__media fade-up" style={{ background: s.mockBg }}>
-                <img src={`/services/${s.slug}-art.webp`} alt="" width="1200" height="1200" loading="lazy" decoding="async" />
+                <img src={`/services/${s.slug}-art.webp`} alt={s.artAlt} width="1200" height="1200" loading="lazy" decoding="async" />
               </div>
             </article>
           ))}
