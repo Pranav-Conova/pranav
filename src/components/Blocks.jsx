@@ -492,6 +492,8 @@ export function Fan() {
 }
 
 /* ---------- LAB: horizontal row of article cards (latest articles) ---------- */
+// true for colours where white text reads better than black
+const isDark = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 < 140; };
 const LAB_SIZE = [[540, 368], [276, 272], [293, 386], [276, 272], [293, 330], [276, 272]];
 export function Lab({ items = ARTICLES }) {
   return (
@@ -506,7 +508,10 @@ export function Lab({ items = ARTICLES }) {
           return (
             <TLink className="lab-card fade-up" key={a.slug} to={articleUrl(a)} style={{ width: w }} data-cursor="view">
               <div className="media" style={{ height: h }}><Mock bg={a.bg} screen="#fff" ink={a.bg === '#d3ff43' ? '#6130eb' : a.bg} glyph={a.glyph} /></div>
-              <h3>{a.title}</h3><small>{a.tags.slice(0, 2).join(' · ')} · {readMinutes(a)} min read</small>
+              {/* mobile only: a compact coloured tile replaces the mock window */}
+              <span className="lab-card__tile" style={{ background: a.bg, color: isDark(a.bg) ? '#fff' : '#000' }} aria-hidden="true"><b>{String(i + 1).padStart(2, '0')}</b>{a.glyph}</span>
+              <div className="lab-card__txt"><h3>{a.title}</h3><small>{a.tags.slice(0, 2).join(' · ')} · {readMinutes(a)} min read</small></div>
+              <span className="lab-card__go" aria-hidden="true">→</span>
             </TLink>
           );
         })}

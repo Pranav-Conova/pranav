@@ -14,7 +14,7 @@ export default function Work({ need, setNeed }) {
           Client websites, an online store, AI search and developer tools. All of them live, and most of the code is public so you can read how I build.
         </PageHero>
         <WorkCases items={PROJECTS} title={null} label="All the results." more={false} />
-        <div className="wrap" style={{ paddingBottom: '8rem' }}>
+        <div className="wrap work-end">
           <a className="btn btn--lime fade-up" href={LINKS.github} target="_blank" rel="noopener">More on GitHub →</a>
         </div>
       </div>
