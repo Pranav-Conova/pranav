@@ -13,7 +13,12 @@ const D = await import(pathToFileURL(path.join(root, 'src/data.js')).href);
 const { SITE, PAGES, LINKS, SERVICES, PROJECTS, FAQ, ABOUT, STACK, INTRO, projectLink } = D;
 const { ARTICLES, readMinutes, articleUrl } = await import(pathToFileURL(path.join(root, 'src/articles.js')).href);
 
-if (/example|your-domain/.test(SITE.url)) console.warn('\n[prerender] SITE.url in src/data.js is still a placeholder. Set your real domain.\n');
+// Link previews (WhatsApp, LinkedIn, X) need absolute URLs on the real domain. Set SITE_URL at build
+// time, or let Netlify (URL) / Vercel (VERCEL_PROJECT_PRODUCTION_URL) supply it; else SITE.url is used.
+const envUrl = process.env.SITE_URL || process.env.URL
+  || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL);
+if (envUrl) SITE.url = envUrl.replace(/\/+$/, '');
+if (/example|your-domain/.test(SITE.url)) console.warn('\n[prerender] SITE.url in src/data.js is still a placeholder. Set your real domain or SITE_URL, or link previews will have no image.\n');
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const abs = p => SITE.url + p;
@@ -136,6 +141,7 @@ const page = (route, meta, robots = 'index, follow') => {
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${img}" />`,
+    `<meta property="og:image:secure_url" content="${img}" />`, `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${esc(SITE.name)}, ${esc(SITE.role)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,

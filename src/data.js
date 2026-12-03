@@ -167,7 +167,7 @@ export const ABOUT = {
    SITE.url: EDIT to your real domain before deploying (no trailing slash).
    It is used for canonical links, Open Graph tags and sitemap.xml. */
 export const SITE = {
-  url: 'https://your-domain.com', // EDIT before deploying
+  url: 'https://pranavt.com',
   name: 'Pranav T',
   role: 'Creative Developer',
   locale: 'en_IN',

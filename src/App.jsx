@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { PageTransition, ScrollProgress, Cursor, Nav, FloatCta, Footer, useFaviconCycle } from './components/Chrome';
+import { PageTransition, ScrollProgress, Cursor, Nav, FloatCta, Footer } from './components/Chrome';
 import Home from './pages/Home';
 import Work from './pages/Work';
 import Services from './pages/Services';
@@ -18,7 +18,6 @@ if (typeof history !== 'undefined' && 'scrollRestoration' in history) history.sc
 export default function App() {
   const [need, setNeed] = useState('a landing page');
   const props = { need, setNeed };
-  useFaviconCycle();
   return (
     <BrowserRouter>
       <ScrollProgress />
