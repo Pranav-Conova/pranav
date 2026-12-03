@@ -697,7 +697,7 @@ html.lenis{scroll-behavior:auto}
 .art-answer{padding:1.5rem 1.75rem;border-left:4px solid var(--lime);border-radius:.5rem;background:rgba(0,0,0,.28)}
 .art-answer h2{margin:0 0 .5rem;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
 .art-answer p{margin:0}
-.art-code{overflow-x:auto;padding:1.25rem 1.4rem;border-radius:.6rem;background:#0b0820;border:1px solid rgba(255,255,255,.12);font-size:.9rem;line-height:1.6}
+.art-code{direction:ltr;text-align:left;overflow-x:auto;padding:1.25rem 1.4rem;border-radius:.6rem;background:#0b0820;border:1px solid rgba(255,255,255,.12);font-size:.9rem;line-height:1.6}
 .art-code code{padding:0;background:none;font-size:inherit;white-space:pre}
 .art-note{padding:1rem 1.25rem;border-radius:.5rem;background:rgba(211,255,67,.1);border:1px solid rgba(211,255,67,.35)}
 .art-table{overflow-x:auto}
@@ -721,13 +721,13 @@ html.lenis{scroll-behavior:auto}
 .art-side a{display:block;padding-left:1rem;color:rgba(255,255,255,.78)}
 .art-side a:hover{color:#fff}
 .art-more{padding-bottom:6rem}
-.art-more ul{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.25rem}
+.art-more ul{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1.25rem}
 .art-card{display:grid;gap:.75rem;height:100%;padding:1.5rem;border-radius:.75rem;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);transition:background-color .3s,transform .4s cubic-bezier(.22,1,.36,1)}
 .art-card:hover{background:rgba(0,0,0,.45);transform:translateY(-3px)}
 .art-card__tags{font-size:.9rem;color:rgba(255,255,255,.65)}
 .art-card__title{font-size:1.2rem;line-height:1.3;font-weight:500}
 .art-missing{padding-block:12rem 8rem}
-@media (max-width:1000px){.art-layout{grid-template-columns:1fr}.art-side{display:none}}
+@media (max-width:1000px){.art-layout{grid-template-columns:minmax(0,1fr)}.art-side{display:none}}
 @media (prefers-reduced-motion:reduce){.art-card,.ins-card__art,.lab-card__media img{transition:none}}
 /* meme clip in a service panel (muted looping video, like a GIF) */
 .acc-gif video{display:block;width:100%;height:100%;object-fit:cover}
