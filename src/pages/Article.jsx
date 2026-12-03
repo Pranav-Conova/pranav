@@ -1,0 +1,114 @@
+import { Fragment, useRef } from 'react';
+import { useParams } from 'react-router-dom';
+import { useReveals } from '../lib/motion';
+import { TLink } from '../components/Chrome';
+import { ContactLetter } from '../components/Blocks';
+import { ARTICLES, readMinutes, articleUrl, formatDate } from '../articles';
+import { LINKS } from '../data';
+
+/* One article: breadcrumb, title, short answer first (what search and AI tools quote),
+   the body, an FAQ, an author box and the other articles. */
+
+// inline `code` and **bold**
+const inline = text => text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) =>
+  part.startsWith('`') ? <code key={i}>{part.slice(1, -1)}</code>
+    : part.startsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong>
+      : <Fragment key={i}>{part}</Fragment>);
+
+export const headingId = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function Block({ b }) {
+  const [type, a, c] = b;
+  if (type === 'h2') return <h2 id={headingId(a)}>{a}</h2>;
+  if (type === 'p') return <p>{inline(a)}</p>;
+  if (type === 'ul') return <ul>{a.map(t => <li key={t}>{inline(t)}</li>)}</ul>;
+  if (type === 'ol') return <ol>{a.map(t => <li key={t}>{inline(t)}</li>)}</ol>;
+  if (type === 'note') return <aside className="art-note">{inline(a)}</aside>;
+  if (type === 'code') return <pre className="art-code" data-lang={c}><code>{a}</code></pre>;
+  if (type === 'table') return (
+    <div className="art-table"><table>
+      <thead><tr>{a.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
+      <tbody>{c.map((row, i) => <tr key={i}>{row.map((cell, j) => j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody>
+    </table></div>
+  );
+  return null;
+}
+
+export default function Article({ need, setNeed }) {
+  const { slug } = useParams();
+  const ref = useRef(null);
+  useReveals(ref);
+  const a = ARTICLES.find(x => x.slug === slug);
+
+  if (!a) return (
+    <main ref={ref}>
+      <div className="page"><section className="wrap art-missing">
+        <h1>Article not found.</h1>
+        <p>It may have moved. <TLink to="/insights">See all insights</TLink>.</p>
+      </section></div>
+    </main>
+  );
+
+  const others = ARTICLES.filter(x => x.slug !== a.slug);
+  const toc = a.body.filter(b => b[0] === 'h2').map(b => b[1]);
+  return (
+    <main ref={ref}>
+      <div className="page">
+        <article className="art wrap">
+          <nav className="art-crumbs" aria-label="Breadcrumb">
+            <ol><li><TLink to="/">Home</TLink></li><li><TLink to="/insights">Insights</TLink></li><li aria-current="page">{a.tags[0]}</li></ol>
+          </nav>
+          <header className="art-head">
+            <p className="label fade-up">{a.tags.slice(0, 3).join(' · ')}</p>
+            <h1 className="art-title fade-up">{a.title}</h1>
+            <p className="art-meta fade-up">
+              By <TLink to="/about" rel="author">Pranav T</TLink> · <time dateTime={a.date}>{formatDate(a.date)}</time>
+              {a.updated !== a.date && <> · Updated <time dateTime={a.updated}>{formatDate(a.updated)}</time></>} · {readMinutes(a)} min read
+            </p>
+          </header>
+
+          <div className="art-layout">
+            <div className="art-body">
+              <section className="art-answer fade-up" aria-label="Short answer">
+                <h2>Short answer</h2>
+                <p>{inline(a.answer)}</p>
+              </section>
+              {a.body.map((b, i) => <Block b={b} key={i} />)}
+
+              <section className="art-faq" aria-labelledby="faq">
+                <h2 id="faq">Frequently asked questions</h2>
+                <dl>{a.faq.map(([q, ans]) => <div key={q}><dt>{q}</dt><dd>{ans}</dd></div>)}</dl>
+              </section>
+
+              {a.repo && <p className="art-repo"><a className="btn btn--lime" href={`${LINKS.github}/${a.repo}`} target="_blank" rel="noopener">Read the code on GitHub ↗</a></p>}
+
+              <aside className="art-author" aria-label="About the author">
+                <img src={LINKS.avatar} alt="Pranav T" width="64" height="64" loading="lazy" />
+                <div>
+                  <p className="art-author__name">Pranav T</p>
+                  <p>Freelance software engineer in Kozhikode, Kerala. I build websites, backends and AI tools, end to end. <TLink to="/contact">Work with me</TLink> or find me on <a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>.</p>
+                </div>
+              </aside>
+            </div>
+
+            <aside className="art-side" aria-label="On this page">
+              <p className="art-side__h">On this page</p>
+              <ol>{toc.map(h => <li key={h}><a href={'#' + headingId(h)}>{h}</a></li>)}<li><a href="#faq">FAQ</a></li></ol>
+            </aside>
+          </div>
+        </article>
+
+        <section className="wrap art-more" aria-labelledby="more">
+          <h2 id="more" className="label">More articles</h2>
+          <ul>{others.map(o => (
+            <li key={o.slug}><TLink to={articleUrl(o)} className="art-card">
+              <span className="art-card__tags">{o.tags.slice(0, 2).join(' · ')} · {readMinutes(o)} min</span>
+              <span className="art-card__title">{o.title}</span>
+            </TLink></li>
+          ))}</ul>
+        </section>
+      </div>
+      <ContactLetter need={need} setNeed={setNeed} />
+    </main>
+  );
+}
