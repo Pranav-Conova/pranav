@@ -412,8 +412,17 @@ html.lenis{scroll-behavior:auto}
 .blank:focus-within::before,.blank:focus-within::after{border-color:#fff}
 .letter__note{font-size:clamp(1rem,1.6vw,1.5rem);color:rgba(255,255,255,.7);margin-top:3rem}
 .letter__foot{display:flex;flex-direction:column;align-items:center;gap:1.6rem;margin-top:2rem;font-size:1.05rem}
-.letter__foot label{display:flex;align-items:center;gap:.6rem;cursor:pointer}
-.letter__foot input[type=checkbox]{width:1.05rem;height:1.05rem;accent-color:var(--lime)}
+/* consent: a pill with a custom lime checkbox, in the same style as the letter's lime blanks */
+.consent{display:inline-flex;align-items:center;gap:.8rem;padding:.7rem 1.2rem .7rem .8rem;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.06);cursor:pointer;text-align:left;line-height:1.35;transition:border-color .25s,background-color .25s}
+.consent span{text-wrap:balance}
+.consent:hover{border-color:rgba(255,255,255,.6)}
+.consent:has(input:checked){border-color:var(--lime);background:rgba(211,255,67,.1)}
+.consent input{appearance:none;-webkit-appearance:none;flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;margin:0;border:1.5px solid rgba(255,255,255,.75);border-radius:.45rem;background:transparent;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s}
+.consent input::after{content:"";width:.8rem;height:.8rem;background:#000;clip-path:polygon(14% 52%,0 66%,38% 100%,100% 22%,86% 8%,38% 72%);transform:scale(0);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.consent input:checked{background:var(--lime);border-color:var(--lime)}
+.consent input:checked::after{transform:scale(1)}
+.consent input:active{transform:scale(.9)}
+.consent input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .hp{position:absolute;left:-9999px}
 .sent{color:var(--lime);font-size:1.05rem}
 @media (max-width:700px){.blank input,.blank select{width:9rem}.blank input[name=goal]{width:12.5rem}}
@@ -739,6 +748,10 @@ html.lenis{scroll-behavior:auto}
   .faq__title{margin-bottom:2rem}
   .statement,.fan{padding-block:3.5rem}
   .contact{padding-block:5rem}
+  .letter__note{margin-top:2rem;font-size:.95rem;line-height:1.5;max-width:20rem;margin-inline:auto}
+  .letter__foot{gap:1rem;margin-top:1.75rem}
+  .consent{width:100%;max-width:22rem;border-radius:1rem;padding:.9rem 1rem;font-size:.95rem}
+  .letter__foot .btn{width:100%;max-width:22rem;padding-block:1rem}
   .page-hero{padding-block:7.5rem 2.5rem}
   .page-hero__lead{margin-top:1.5rem}
   .about-grid{padding-bottom:4rem;gap:2.5rem}

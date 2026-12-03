@@ -547,7 +547,7 @@ export function ContactLetter({ need, setNeed, bare = false }) {
         <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.website} onChange={set('website')} />
         <p className="letter__note fade-up">No sales reps, no ticket numbers. I read every message myself and reply instantly.</p>
         <div className="letter__foot fade-up">
-          <label><input type="checkbox" required checked={f.ok} onChange={set('ok')} /> I'm happy to be contacted about this project</label>
+          <label className="consent"><input type="checkbox" required checked={f.ok} onChange={set('ok')} /><span>I'm happy to be contacted about this project</span></label>
           <button className="btn btn--lime" type="submit">Send it, let's go</button>
           {sent && <p className="sent">Your email app should open now. If it doesn't, message me on LinkedIn.</p>}
         </div>
