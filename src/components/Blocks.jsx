@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP, ScrollTrigger, prefersReduced, onIntroDone } from '../lib/motion';
 import { TLink } from './Chrome';
-import { ARTICLES, articleUrl, readMinutes } from '../articles';
+import { ARTICLES, articleUrl, articleImage, readMinutes } from '../articles';
 import {
   HERO_PHRASES, COPY, SERVICES, PROJECTS, FAQ, PROMISES, NEEDS, LINKS, CONTACT_EMAIL, projectLink, UI, REEL_SCENES,
 } from '../data';
@@ -505,9 +505,9 @@ export function Lab({ items = ARTICLES }) {
           const [w, h] = LAB_SIZE[i % LAB_SIZE.length];
           return (
             <TLink className="lab-card fade-up" key={a.slug} to={articleUrl(a)} style={{ width: w }} data-cursor="view">
-              <div className="media" style={{ height: h }}><Mock bg={a.bg} screen="#fff" ink={a.bg === '#d3ff43' ? '#6130eb' : a.bg} glyph={a.glyph} /></div>
-              {/* mobile only: a compact coloured tile replaces the mock window */}
-              <span className="lab-card__tile" style={{ background: a.bg, color: isDark(a.bg) ? '#fff' : '#000' }} aria-hidden="true"><b>{String(i + 1).padStart(2, '0')}</b>{a.glyph}</span>
+              <div className="media lab-card__media" style={{ height: h, background: a.bg }}><img src={articleImage(a)} alt="" width="1200" height="1200" loading="lazy" decoding="async" /></div>
+              {/* mobile only: a compact tile with the same illustration */}
+              <span className="lab-card__tile" style={{ background: a.bg, color: isDark(a.bg) ? '#fff' : '#000' }} aria-hidden="true"><img src={articleImage(a)} alt="" width="68" height="68" loading="lazy" decoding="async" /><b>{String(i + 1).padStart(2, '0')}</b></span>
               <div className="lab-card__txt"><h3>{a.title}</h3><small>{a.tags.slice(0, 2).join(' · ')} · {fmt(UI.minRead, { n: readMinutes(a) })}</small></div>
               <span className="lab-card__go flip" aria-hidden="true">→</span>
             </TLink>

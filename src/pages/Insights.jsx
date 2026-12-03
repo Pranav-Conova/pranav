@@ -4,7 +4,7 @@ import { PageHero, ContactLetter } from '../components/Blocks';
 import { TLink } from '../components/Chrome';
 import { LINKS, UI } from '../data';
 import { fmt } from '../i18n';
-import { ARTICLES, readMinutes, articleUrl } from '../articles';
+import { ARTICLES, readMinutes, articleUrl, articleImage } from '../articles';
 
 // 2026-12-03 -> 03.12.26
 const shortDate = d => { const [y, m, day] = d.split('-'); return `${day}.${m}.${y.slice(2)}`; };
@@ -34,10 +34,7 @@ export default function Insights({ need, setNeed }) {
               <li key={a.slug}>
                 <TLink to={articleUrl(a)} className="ins-card" data-cursor="view">
                   <span className="ins-card__media" style={{ aspectRatio: SHAPES[i % SHAPES.length], background: a.bg }}>
-                    <span className="ins-card__art" aria-hidden="true">
-                      <span className="ins-card__word" style={{ "--len": a.tags[0].length }}>{a.tags[0]}</span>
-                      <span className="ins-card__glyph">{a.glyph}</span>
-                    </span>
+                    <img className="ins-card__art" src={articleImage(a)} alt="" width="1200" height="1200" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
                     <time className="ins-card__date" dateTime={a.date}>{shortDate(a.date)}</time>
                   </span>
                   <span className="ins-card__by"><img src={LINKS.avatar} alt="" width="32" height="32" loading="lazy" />Pranav T · {fmt(UI.minRead, { n: readMinutes(a) })}</span>

@@ -1,12 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { gsap, useGSAP, ScrollTrigger, prefersReduced, useReveals, useFitText, onIntroDone, scrollToEl } from '../lib/motion';
-import { PageHero, ServicesAcc, Mock, Faq, ContactLetter } from '../components/Blocks';
+import { PageHero, Faq, ContactLetter } from '../components/Blocks';
 import { TLink } from '../components/Chrome';
 import { SERVICES, STEPS, STEPS_LOOP, COPY, UI } from '../data';
 import { fmt, lang } from '../i18n';
-
-const GLYPH = { craft: '🎨', code: '🧑‍💻', automate: '🤖', shield: '🛡️' };
 
 /* How it works: phases light up one by one as the section scrolls through,
    arrows draw from each phase to the next and a loop arrow sends the last phase back. */
@@ -76,11 +74,10 @@ export default function Services({ need, setNeed }) {
     <main ref={ref}>
       <div className="page">
         <PageHero label={UI.services.label} title={UI.services.title}>{UI.services.lead}</PageHero>
-        <ServicesAcc label={UI.services.hover} />
         <div className="wrap">
           {SERVICES.map(s => (
             <article className="svc-detail" id={s.slug} key={s.slug}>
-              {/* text left, mock right: each service fits one screen */}
+              {/* text left, illustration right: each service fits one screen */}
               <div className="svc-detail__text">
                 <span className="pill fade-up" style={{ background: s.bg }} />
                 <h2 className="reveal-text">{s.name}</h2>
@@ -90,8 +87,8 @@ export default function Services({ need, setNeed }) {
                   {fmt(UI.services.start, { name: lang === 'en' ? s.name.toLowerCase() : s.name })}
                 </TLink>
               </div>
-              <div className="media fade-up">
-                <Mock bg={s.mockBg} screen="#f6f4f0" ink={s.mockBg === '#000' ? '#6130eb' : s.mockBg} big={s.name} glyph={GLYPH[s.slug]} />
+              <div className="media svc-detail__media fade-up" style={{ background: s.mockBg }}>
+                <img src={`/services/${s.slug}-art.webp`} alt="" width="1200" height="1200" loading="lazy" decoding="async" />
               </div>
             </article>
           ))}

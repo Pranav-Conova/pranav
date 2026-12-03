@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { SITE, PAGES, UI } from '../data';
-import { ARTICLES, articleUrl } from '../articles';
+import { ARTICLES, articleUrl, articleOg } from '../articles';
 import { lang, lp, LOCALES } from '../i18n';
 
 // keep <title>, description, canonical and social tags in step with the current route
@@ -30,6 +30,9 @@ export function useSeo() {
     setMeta('property', 'og:description', meta.description);
     setMeta('property', 'og:url', url);
     setMeta('property', 'og:locale', LOCALES[lang].og);
+    const img = origin + (art ? articleOg(art) : SITE.image);
+    setMeta('property', 'og:image', img);
+    setMeta('name', 'twitter:image', img);
     setMeta('name', 'twitter:title', meta.title);
     setMeta('name', 'twitter:description', meta.description);
     let link = document.head.querySelector('link[rel="canonical"]');

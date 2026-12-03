@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const I = await import(pathToFileURL(path.join(root, 'src/i18n.js')).href);
 const D = await import(pathToFileURL(path.join(root, 'src/data.js')).href);
-const { ARTICLES, readMinutes, articleUrl } = await import(pathToFileURL(path.join(root, 'src/articles.js')).href);
+const { ARTICLES, readMinutes, articleUrl, articleImage, articleOg } = await import(pathToFileURL(path.join(root, 'src/articles.js')).href);
 if (I.ROOT.UI !== D.UI) throw new Error('prerender: i18n.js and data.js were loaded twice');
 const { SITE, PAGES, LINKS, SERVICES, PROJECTS, FAQ, ABOUT, STACK, COPY, UI, projectLink } = D;
 const { LOCALES, DEFAULT, lp, fmt, applyLocale } = I;
@@ -116,7 +116,7 @@ function build(l) {
     return [
       { '@type': 'BlogPosting', '@id': url + '#article', mainEntityOfPage: url, url, headline: a.title, description: a.description,
         abstract: a.answer, datePublished: a.date, dateModified: a.updated, inLanguage: l, keywords: a.tags.join(', '), wordCount: articleText(a).split(/\s+/).length,
-        timeRequired: `PT${readMinutes(a)}M`, image: absIn(SITE.image, DEFAULT), author: person, publisher: personRef,
+        timeRequired: `PT${readMinutes(a)}M`, image: [absIn(articleOg(a), DEFAULT), absIn(articleImage(a), DEFAULT)], author: person, publisher: personRef,
         isPartOf: { '@type': 'Blog', '@id': abs('/insights#blog'), name: UI.insights.label, url: abs('/insights') },
         ...(l !== DEFAULT ? { translationOfWork: { '@id': absIn(articleUrl(a), DEFAULT) + '#article' } } : {}),
         ...(a.repo ? { isBasedOn: `${LINKS.github}/${a.repo}` } : {}) },
@@ -163,7 +163,7 @@ function build(l) {
 
 const tpl = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const page = (B, route, meta, robots = 'index, follow') => {
-  const { l } = B, url = absIn(route, l), img = absIn(SITE.image, DEFAULT);
+  const { l } = B, url = absIn(route, l), img = absIn(meta.article ? articleOg(meta.article) : SITE.image, DEFAULT);
   const head = [
     `<link rel="canonical" href="${url}" />`,
     // the same page in every language, so search engines show each visitor their own
@@ -183,7 +183,7 @@ const page = (B, route, meta, robots = 'index, follow') => {
     `<meta property="og:image" content="${img}" />`,
     `<meta property="og:image:secure_url" content="${img}" />`, `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(SITE.name)}, ${esc(B.role)}" />`,
+    `<meta property="og:image:alt" content="${meta.article ? esc(meta.article.title) : `${esc(SITE.name)}, ${esc(B.role)}`}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:site" content="${D.X_HANDLE}" />`, `<meta name="twitter:creator" content="${D.X_HANDLE}" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
@@ -244,7 +244,8 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="
 ${LANGS.flatMap(l => ROUTES.map(r => {
   const a = ARTICLES.find(x => articleUrl(x) === r);
   const pri = r === '/' ? '1.0' : a ? '0.7' : '0.8';
-  const imgs = r === '/work' ? PROJECTS.map(p => `<image:image><image:loc>${absIn(p.cover || p.img, DEFAULT)}</image:loc></image:image>`).join('') : '';
+  const imgs = r === '/work' ? PROJECTS.map(p => `<image:image><image:loc>${absIn(p.cover || p.img, DEFAULT)}</image:loc></image:image>`).join('')
+    : a ? `<image:image><image:loc>${absIn(articleImage(a), DEFAULT)}</image:loc></image:image>` : '';
   return `  <url><loc>${absIn(r, l)}</loc><lastmod>${a ? a.updated : today}</lastmod><priority>${pri}</priority>${alts(r)}${imgs}</url>`;
 })).join('\n')}
 </urlset>

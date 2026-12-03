@@ -325,7 +325,7 @@ export const UI = {
     mailReach: 'Reach me at {email}.', mailReachPhone: 'Reach me at {email} or {phone}.',
   },
   work: { label: 'Selected projects', title: 'Work.', lead: 'Client websites, an online store, AI search and developer tools. All of them live, and most of the code is public so you can read how I build.', all: 'All the results.', more: 'More on GitHub →' },
-  services: { label: 'What I do', title: 'Services.', lead: 'Design, code, AI and the security to keep it all running. Pick one, or combine them into a single project with one person accountable for all of it.', hover: 'Hover to explore', start: 'Start a {name} project', how: 'How it works' },
+  services: { label: 'What I do', title: 'Services.', lead: 'Design, code, AI and the security to keep it all running. Pick one, or combine them into a single project with one person accountable for all of it.', start: 'Start a {name} project', how: 'How it works' },
   contact: {
     label: "Let's talk", title: 'Contact.',
     lead: 'Fill in the blanks below, or reach me on {whatsapp}, {linkedin} or at {email}.',
