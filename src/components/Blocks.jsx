@@ -354,7 +354,7 @@ export function WorkCases({ items = PROJECTS.slice(0, 3), label = 'And the resul
           {items.map((p, i) => (
             <article className="case fade-up" key={p.slug} id={p.slug} onPointerEnter={hover(true)} onPointerLeave={hover(false)} onFocus={hover(true)} onBlur={hover(false)}>
               <div className="case__media">
-                <img className="case__shot" src={p.img} alt={p.alt} width="1200" height="690" loading="lazy" decoding="async" />
+                <img className="case__shot" src={p.cover || p.img} alt={p.cover ? p.coverAlt : p.alt} width="1200" height="690" loading="lazy" decoding="async" />
                 <span className="case__veil" aria-hidden="true" />
                 {(p.video || p.preview) && (
                   <span className={'case__reel' + (p.video ? ' case__reel--video' : p.previewStill ? ' case__reel--still' : '')} aria-hidden="true">

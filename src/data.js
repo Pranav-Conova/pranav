@@ -80,28 +80,28 @@ export const SERVICES = [
     items: ['Secure auth & access', 'Code reviews', 'Monitoring & backups', 'Updates & bug fixes', 'Performance tuning'] },
 ];
 
-/* Projects: img is a screenshot of the live site in public/work (1200×690); preview is a tall
+/* Projects: cover is the default card image (name + thin-line logo, 1200×690); img is a screenshot of the live site in public/work (1200×690); preview is a tall
    full-page capture (720 wide) that scrolls on hover; video (optional) is a short muted loop
    of the live site shown instead of the still (img is its poster); bg is the panel colour behind the shot.
    url: live site; repo: GitHub repo name (optional). */
 export const PROJECTS = [
-  { slug: 'oldreport', bg: '#d9d9d9', preview: '/work/oldreport-scroll.webp', title: 'OLD.REPORT clothing store', url: 'https://oldreport.in/', repo: 'oldreport-backend-GO-', kind: 'E-commerce · Client',
+  { slug: 'oldreport', cover: '/work/oldreport-cover.webp', coverAlt: 'OLD.REPORT cover in the store’s own style: white page, black marquee bar, serif name and a thin-line clothes hanger', bg: '#d9d9d9', preview: '/work/oldreport-mobile.webp', previewStill: true, title: 'OLD.REPORT clothing store', url: 'https://oldreport.in/', repo: 'oldreport-backend-GO-', kind: 'E-commerce · Client',
     img: '/work/oldreport.webp', alt: 'OLD.REPORT online store home page: “Redefine Your Style” headline next to a black-and-white model photo',
     text: 'An online store for an Indian streetwear brand: collections, cart, coupons, Razorpay checkout and orders, on a Go API that runs on a server or AWS Lambda.',
     tags: ['Online store', 'Custom API', 'Payments'], metric: ['1', 'Go binary for the whole store API'] },
-  { slug: 'sbm-cargo', bg: '#1c2f5b', preview: '/work/sbm-cargo-mobile.webp', previewStill: true, title: 'SBM Cargo Services', url: 'https://sbmcargoservices.com/', kind: 'Business website · Client',
+  { slug: 'sbm-cargo', cover: '/work/sbm-cargo-cover.webp', coverAlt: 'SBM Cargo cover in the company’s navy and yellow: bold name, glass cards and a thin-line container ship', bg: '#1c2f5b', preview: '/work/sbm-cargo-mobile.webp', previewStill: true, title: 'SBM Cargo Services', url: 'https://sbmcargoservices.com/', kind: 'Business website · Client',
     img: '/work/sbm.webp', alt: 'SBM Cargo Services website: “Reliable Cargo & Logistics Services” over an aerial photo of a container port',
     text: 'The website of a Dubai logistics company: air, sea and land freight, customs and warehousing, laid out to win trust in the first scroll.',
     tags: ['Website', 'UX/UI', 'SEO'], metric: ['6', 'freight and logistics services presented'] },
-  { slug: 'ppt-remote', bg: '#d3ff43', preview: '/work/ppt-remote-scroll.webp', video: '/work/ppt-remote.mp4', title: 'ppt-remote', url: 'https://ppt-remote.onrender.com/', repo: 'ppt-remote', kind: 'Web app · Open source',
+  { slug: 'ppt-remote', cover: '/work/ppt-remote-cover.webp', coverAlt: 'ppt-remote cover in the app’s dark theme: cream headline with a green highlight, bento cards and a thin-line phone pointing at a slide', bg: '#d3ff43', preview: '/work/ppt-remote-scroll.webp', video: '/work/ppt-remote.mp4', title: 'ppt-remote', url: 'https://ppt-remote.onrender.com/', repo: 'ppt-remote', kind: 'Web app · Open source',
     img: '/work/ppt-remote.webp', alt: 'ppt-remote web app: “Present with your phone as a laser”, slide upload, a pairing QR code and gesture controls',
     text: 'A free presentation remote in the browser: change slides with hand gestures, or scan a QR code and your phone becomes a clicker and laser pointer.',
     tags: ['Web app', 'Realtime', 'Computer vision'], metric: ['~5 ms', 'phone to screen, direct over Wi-Fi'] },
-  { slug: 'asof', bg: '#f197ea', preview: '/work/asof-scroll.webp', title: 'AsOf: time-aware RAG for GST law', repo: 'asof-time-aware-rag-gst', kind: 'AI · Open source',
+  { slug: 'asof', cover: '/work/asof-cover.webp', coverAlt: 'AsOf cover in the app’s dark UI: a question box, date field, lavender Ask button and a thin-line calendar with a clock', bg: '#f197ea', preview: '/work/asof-scroll.webp', title: 'AsOf: time-aware RAG for GST law', repo: 'asof-time-aware-rag-gst', kind: 'AI · Open source',
     img: '/work/asof.webp', alt: 'AsOf answering a GST question as of 15 Feb 2020, side by side with a standard RAG that gives the outdated answer',
     text: 'AI search for Indian GST law that answers “what was the rule on date X?”, following every amendment and citing the exact source text.',
     tags: ['AI search', 'RAG', 'Legal tech'], metric: ['64%', 'answer accuracy, up from 38% with standard RAG'] },
-  { slug: 'video-reverse-engineer', bg: '#6130eb', preview: '/work/video-reverse-engineer-scroll.webp', title: 'Video Reverse Engineer', url: 'https://pranav-conova.github.io/video-reverse-engineer/', repo: 'video-reverse-engineer', kind: 'Developer tool · Open source',
+  { slug: 'video-reverse-engineer', cover: '/work/video-reverse-engineer-cover.webp', coverAlt: 'Video Reverse Engineer cover in the tool’s dark theme: lavender buttons, a thin-line film frame and an edit timeline', bg: '#6130eb', preview: '/work/video-reverse-engineer-scroll.webp', title: 'Video Reverse Engineer', url: 'https://pranav-conova.github.io/video-reverse-engineer/', repo: 'video-reverse-engineer', kind: 'Developer tool · Open source',
     img: '/work/video-reverse-engineer.webp', alt: 'Video Reverse Engineer report: a car edit on the left, its timeline of shots, zooms, transitions and beats on the right',
     text: 'Turns any viral TikTok, Reel or trailer into a timeline of every cut, zoom and caption, synced to the beat, then replays the edit on your own footage.',
     tags: ['Developer tool', 'Video AI', 'Open source'], metric: ['0.994', 'overall score on its accuracy benchmark'] },
