@@ -345,7 +345,10 @@ export function Nav() {
         <button className="close" onClick={() => setOpen(false)}>{UI.close}</button>
         <TLink to="/" onClick={() => setOpen(false)}>{UI.home}</TLink>
         {NAV.map(([l, h]) => <TLink key={h} to={h} onClick={() => setOpen(false)}>{l}</TLink>)}
-        <LangLinks className="mnav__langs" />
+        <div className="mnav__lang">
+          <p className="mnav__lang-label">{UI.language}</p>
+          <LangLinks className="mnav__langs" />
+        </div>
       </nav>
     </>
   );
