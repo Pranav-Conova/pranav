@@ -2,15 +2,17 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSeo } from '../lib/seo';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ScrollTrigger, prefersReduced, markIntroDone, setTransition, transitionTo, scrollToTop } from '../lib/motion';
-import { NAV, LINKS, SOCIALS, CONTACT_EMAIL, MENU } from '../data';
+import { NAV, LINKS, SOCIALS, CONTACT_EMAIL, MENU, UI } from '../data';
+import { lang, lp, LOCALES, CODES } from '../i18n';
 
-/* Link that plays the purple page wipe before navigating. */
+/* Link that plays the purple page wipe before navigating. `to` is the English path ('/work');
+   the router's basename adds the language prefix, and href shows the full localised URL. */
 export function TLink({ to, children, onClick, ...rest }) {
   const navigate = useNavigate();
   const ext = /^(https?:|mailto:)/.test(to);
   if (ext) return <a href={to} target={to.startsWith('http') ? '_blank' : undefined} rel="noopener" {...rest}>{children}</a>;
   return (
-    <a href={to} {...rest} onClick={e => {
+    <a href={lp(to)} {...rest} onClick={e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault(); onClick?.(e);
       transitionTo(to, navigate);
@@ -126,7 +128,7 @@ export function PageTransition() {
   useEffect(() => {
     setTransition(path => {
       const [p] = path.split('#');
-      if (p === location.pathname && !path.includes('#')) { scrollToTop(true); return; }
+      if (lp(p) === location.pathname && !path.includes('#')) { scrollToTop(true); return; }
       navigate(path); // the pathname effect above scrolls the new page to its top
     });
     return () => setTransition(null);
@@ -181,7 +183,7 @@ export function Cursor() {
       removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); document.removeEventListener('pointerover', over);
     };
   }, []);
-  return <div className="cursor" ref={ref} aria-hidden="true"><div className="cursor__dot"><span className="cursor__label">View</span></div></div>;
+  return <div className="cursor" ref={ref} aria-hidden="true"><div className="cursor__dot"><span className="cursor__label">{UI.view}</span></div></div>;
 }
 
 const GitHubIcon = () => (
@@ -190,6 +192,40 @@ const GitHubIcon = () => (
 
 const Plus = () => <svg className="nav-plus" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path className="v" d="M6 1v10" stroke="currentColor" strokeWidth="1.4" /><path d="M1 6h10" stroke="currentColor" strokeWidth="1.4" /></svg>;
 const Arrow = () => <svg className="nav-card-arrow" width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>;
+
+/* Language switcher: plain links (a full page load), so every language version is a real,
+   crawlable page. `path` is the current page without its language prefix. */
+export function LangLinks({ className = '', names = false }) {
+  const { pathname } = useLocation();
+  return (
+    <ul className={'langs ' + className}>
+      {CODES.map(c => (
+        <li key={c}>
+          <a href={lp(pathname, c)} hrefLang={c} lang={c} aria-current={c === lang ? 'true' : undefined} title={LOCALES[c].name}>
+            {names ? LOCALES[c].name : c.toUpperCase()}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function LangMenu() {
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+  useEffect(() => { if (ref.current) ref.current.open = false; }, [pathname]);
+  useEffect(() => {
+    const out = e => { if (ref.current?.open && !ref.current.contains(e.target)) ref.current.open = false; };
+    document.addEventListener('pointerdown', out);
+    return () => document.removeEventListener('pointerdown', out);
+  }, []);
+  return (
+    <details className="lang-menu" ref={ref}>
+      <summary aria-label={UI.language + ': ' + LOCALES[lang].name}>{lang.toUpperCase()}</summary>
+      <LangLinks className="lang-menu__list" names />
+    </details>
+  );
+}
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -262,7 +298,7 @@ export function Nav() {
       <header className="site-nav" id="top" ref={nav} data-submenu-open={menu ? '' : undefined} data-hidden={hidden && !open ? '' : undefined} data-over={over || undefined}>
         <div className="nav-scrim" onClick={close} aria-hidden="true" />
         <div className="nav-bar"><div className="wrap nav">
-          <TLink to="/" className="logo" aria-label="Pranav T, home">pranav</TLink>
+          <TLink to="/" className="logo" aria-label={UI.homeAria}>pranav</TLink>
           <ul className="nav__links">
             {NAV.map(([l, h]) => (
               <li key={h}>
@@ -274,8 +310,9 @@ export function Nav() {
               </li>
             ))}
             <li><a className="gh" href={LINKS.github} target="_blank" rel="noopener"><GitHubIcon /> GitHub</a></li>
+            <li><LangMenu /></li>
           </ul>
-          <button className="burger" aria-label="Open menu" onClick={() => setOpen(true)}>Menu +</button>
+          <button className="burger" aria-label={UI.openMenu} onClick={() => setOpen(true)}>{UI.menu}</button>
         </div></div>
         <div id="nav-submenu" className="nav-submenu" inert={!menu} onPointerEnter={enter(false)} onPointerLeave={leave} onClick={e => e.target.closest('a') && close()}>
           <div className="nav-panel">
@@ -287,7 +324,7 @@ export function Nav() {
                 </TLink>
               ))}
               <div className="nav-chips">
-                <p>Explore by discipline</p>
+                <p>{UI.exploreBy}</p>
                 <ul>{MENU.chips.map(([l, s]) => <li key={l}><TLink to={'/services#' + s} className="nav-chip">{l}</TLink></li>)}</ul>
               </div>
             </div>
@@ -304,10 +341,11 @@ export function Nav() {
           </div>
         </div>
       </header>
-      <nav className={'mnav' + (open ? ' open' : '')} aria-label="Mobile">
-        <button className="close" onClick={() => setOpen(false)}>Close ✕</button>
-        <TLink to="/" onClick={() => setOpen(false)}>Home</TLink>
+      <nav className={'mnav' + (open ? ' open' : '')} aria-label={UI.mobileNav}>
+        <button className="close" onClick={() => setOpen(false)}>{UI.close}</button>
+        <TLink to="/" onClick={() => setOpen(false)}>{UI.home}</TLink>
         {NAV.map(([l, h]) => <TLink key={h} to={h} onClick={() => setOpen(false)}>{l}</TLink>)}
+        <LangLinks className="mnav__langs" />
       </nav>
     </>
   );
@@ -325,7 +363,7 @@ export function FloatCta() {
     io.observe(c);
     return () => io.disconnect();
   }, [pathname]);
-  return <TLink to="/contact" className="btn btn--white float-cta" data-hidden={hidden ? '' : undefined}>Let's talk</TLink>;
+  return <TLink to="/contact" className="btn btn--white float-cta" data-hidden={hidden ? '' : undefined}>{UI.letsTalk}</TLink>;
 }
 
 export function Footer() {
@@ -333,20 +371,22 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap foot">
         <div className="foot__left">
-          <h2 className="foot__h">Got a project?</h2>
-          <p className="foot__intro">Freelance web, backend and AI development for startups and small businesses. Tell me what you're building and I'll tell you honestly how I can help.</p>
-          <a className="foot__mail" href={'mailto:' + CONTACT_EMAIL}><span>Email me</span><span>→</span></a>
+          <h2 className="foot__h">{UI.footer.title}</h2>
+          <p className="foot__intro">{UI.footer.intro}</p>
+          <a className="foot__mail" href={'mailto:' + CONTACT_EMAIL}><span>{UI.footer.emailMe}</span><span className="flip">→</span></a>
           <p className="foot__copy">© {new Date().getFullYear()} Pranav T</p>
         </div>
         <div>
-          <h2 className="foot__h">Contact</h2>
-          <ul><li><a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></li><li><TLink to="/contact">Start a project</TLink></li></ul>
-          <h2 className="foot__h">Socials</h2>
+          <h2 className="foot__h">{UI.footer.contact}</h2>
+          <ul><li><a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a></li><li><TLink to="/contact">{UI.footer.start}</TLink></li></ul>
+          <h2 className="foot__h">{UI.footer.socials}</h2>
           <ul>{SOCIALS.map(([name, url]) => <li key={name}><a href={url} target="_blank" rel="me noopener">{name}</a></li>)}</ul>
         </div>
         <div>
-          <h2 className="foot__h">Sitemap</h2>
-          <ul><li><TLink to="/">Home</TLink></li>{NAV.map(([l, h]) => <li key={h}><TLink to={h}>{l}</TLink></li>)}</ul>
+          <h2 className="foot__h">{UI.footer.sitemap}</h2>
+          <ul><li><TLink to="/">{UI.home}</TLink></li>{NAV.map(([l, h]) => <li key={h}><TLink to={h}>{l}</TLink></li>)}</ul>
+          <h2 className="foot__h">{UI.language}</h2>
+          <LangLinks className="foot__langs" names />
         </div>
       </div>
     </footer>

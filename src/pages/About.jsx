@@ -1,19 +1,9 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, prefersReduced, onIntroDone, useReveals, useFitText } from '../lib/motion';
 import { TLink } from '../components/Chrome';
-import { ABOUT, ABOUT_PAGE as A, STEP_CARDS, STACK, LINKS } from '../data';
+import { ABOUT, ABOUT_PAGE as A, STEP_CARDS, STACK, LINKS, POSTERS, UI } from '../data';
+import { tokens } from '../i18n';
 
-// movie-poster portraits in public/about (600px WebP)
-const POSTERS = [
-  ['devfather', 'Pranav as The Devfather'],
-  ['creative-developer', 'Pranav in mirrored sunglasses: Creative Developer'],
-  ['lord-of-code', 'Pranav as Lord of Code'],
-  ['loop', 'Pranav the Coder in Loop'],
-  ['better-call-pranav', 'Better Call Pranav billboard poster'],
-  ['coder', 'Pranav as Coder'],
-  ['pranav-the-dev', 'Pranav the Dev'],
-  ['developer-club', 'Pranav in Developer Club'],
-];
 
 /* About: hero with facts and a photo strip, the face, manifesto, statement, values,
    slanted marquee bands, step-by-step history and a closing call to action. */
@@ -37,7 +27,7 @@ function AbHero() {
           <ul className="ab-hero__facts fade-up">{A.hero.facts.map(f => <li key={f}>{f}</li>)}</ul>
         </div>
       </section>
-      <div className="ab-strip" role="group" aria-label="Pranav as movie posters">
+      <div className="ab-strip" role="group" aria-label={UI.about.posters}>
         <div className="ab-strip__track">
           {[0, 1].map(k => (
             <div className="ab-strip__set" key={k} aria-hidden={k === 1}>
@@ -94,7 +84,7 @@ export default function About() {
 
       {/* the face: portrait and bio, sized to fit one screen */}
       <div className="wrap about-grid">
-        <div className="portrait fade-up" data-cursor="view"><img src={LINKS.avatar} alt="Pranav T, creative developer" /></div>
+        <div className="portrait fade-up" data-cursor="view"><img src={LINKS.avatar} alt={UI.about.portrait} /></div>
         <div className="about-body">
           <p className="lead fade-up">{ABOUT.lead}</p>
           {ABOUT.body.map((b, i) => <p className="fade-up" key={i}>{b}</p>)}
@@ -117,7 +107,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="ab-statement" aria-label="Creativity, no filler">
+      <section className="ab-statement" aria-label={A.statement.join(' ')}>
         <h2 className="ab-statement__title">
           <span className="ab-statement__line reveal-text">{A.statement[0]}</span>
           <span className="ab-statement__line reveal-text">
@@ -146,7 +136,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="ab-marquee" aria-label="What I don't do, and what I do">
+      <section className="ab-marquee" aria-label={UI.about.marquee}>
         <Band items={A.bandNo} kind="no" mark="✕" />
         <Band items={A.bandYes} kind="yes" mark="✦" />
       </section>
@@ -154,8 +144,8 @@ export default function About() {
       {/* how it works: four coloured cards that stack on top of each other as you scroll (CSS sticky, no JS) */}
       <section className="wrap flow" aria-labelledby="flow-h">
         <div className="flow__head">
-          <p className="label fade-up">How it works</p>
-          <h2 id="flow-h" className="flow__title reveal-text">Four steps. No surprises.</h2>
+          <p className="label fade-up">{UI.about.how}</p>
+          <h2 id="flow-h" className="flow__title reveal-text">{UI.about.howTitle}</h2>
         </div>
         <ol className="flow__list">
           {STEP_CARDS.map(([t, d, ic, bg, fg], i) => (
@@ -174,7 +164,7 @@ export default function About() {
           <h2 className="ab-display ab-cta__title reveal-text">{A.cta.title.map(l => <span key={l}>{l}</span>)}</h2>
           <p className="ab-cta__text fade-up">{A.cta.text}</p>
           <TLink to="/contact" className="ab-cta__btn fade-up"><span className="ab-cta__dot" aria-hidden="true" /><span className="ab-cta__label">{A.cta.button}</span></TLink>
-          <p className="ab-cta__mail fade-up">or message me on <a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a></p>
+          <p className="ab-cta__mail fade-up">{tokens(UI.about.orMessage).map((t, i) => (typeof t === 'string' ? t : <a key={i} href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>))}</p>
         </div>
       </section>
     </main>

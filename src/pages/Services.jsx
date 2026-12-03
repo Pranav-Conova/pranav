@@ -3,7 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { gsap, useGSAP, ScrollTrigger, prefersReduced, useReveals, useFitText, onIntroDone, scrollToEl } from '../lib/motion';
 import { PageHero, ServicesAcc, Mock, Faq, ContactLetter } from '../components/Blocks';
 import { TLink } from '../components/Chrome';
-import { SERVICES, STEPS, STEPS_LOOP, STEPS_INTRO } from '../data';
+import { SERVICES, STEPS, STEPS_LOOP, COPY, UI } from '../data';
+import { fmt, lang } from '../i18n';
 
 const GLYPH = { craft: '🎨', code: '🧑‍💻', automate: '🤖', shield: '🛡️' };
 
@@ -33,7 +34,7 @@ export function Steps({ label }) {
     <section className="process" ref={ref} style={{ '--cols': STEPS.length }}>
       <div className="process__head">
         <p className="process__label fade-up">{label}</p>
-        <h2 className="process__intro fade-up">{STEPS_INTRO}</h2>
+        <h2 className="process__intro fade-up">{COPY.stepsIntro}</h2>
       </div>
       <div className="process__grid">
         <svg className="process__loop" style={{ gridColumn: to + ' / ' + (from + 1), '--span': from - to + 1 }} viewBox="0 0 556 77" preserveAspectRatio="none" aria-hidden="true">
@@ -74,10 +75,8 @@ export default function Services({ need, setNeed }) {
   return (
     <main ref={ref}>
       <div className="page">
-        <PageHero label="What I do" title="Services.">
-          Design, code, AI and the security to keep it all running. Pick one, or combine them into a single project with one person accountable for all of it.
-        </PageHero>
-        <ServicesAcc label="Hover to explore" />
+        <PageHero label={UI.services.label} title={UI.services.title}>{UI.services.lead}</PageHero>
+        <ServicesAcc label={UI.services.hover} />
         <div className="wrap">
           {SERVICES.map(s => (
             <article className="svc-detail" id={s.slug} key={s.slug}>
@@ -87,8 +86,8 @@ export default function Services({ need, setNeed }) {
                 <h2 className="reveal-text">{s.name}</h2>
                 <p className="fade-up">{s.long}</p>
                 <ul className="fade-up">{s.items.map(i => <li key={i}>{i}</li>)}</ul>
-                <TLink to="/contact" className="btn btn--lime fade-up" onClick={() => setNeed('something custom')}>
-                  Start a {s.name.toLowerCase()} project
+                <TLink to="/contact" className="btn btn--lime fade-up" onClick={() => setNeed(5)}>
+                  {fmt(UI.services.start, { name: lang === 'en' ? s.name.toLowerCase() : s.name })}
                 </TLink>
               </div>
               <div className="media fade-up">
@@ -96,7 +95,7 @@ export default function Services({ need, setNeed }) {
               </div>
             </article>
           ))}
-          <Steps label="How it works" />
+          <Steps label={UI.services.how} />
         </div>
       </div>
       <Faq />

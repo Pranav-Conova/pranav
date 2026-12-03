@@ -55,7 +55,11 @@ export const MENU = {
   ],
 };
 
-export const INTRO = "There are designers, backend developers and AI engineers. I'm all three. No handovers between freelancers. No “that's not my part”. The person who designs your interface is the same one who builds the API and ships the AI.";
+// short pieces of copy used once each
+export const COPY = {
+  intro: "There are designers, backend developers and AI engineers. I'm all three. No handovers between freelancers. No “that's not my part”. The person who designs your interface is the same one who builds the API and ships the AI.",
+  stepsIntro: 'No guesswork. Six phases, and you sign off each one before I move on.',
+};
 
 export const SERVICES = [
   { slug: 'craft', name: 'Craft', bg: '#f197ea', glyph: '✦', mockBg: '#2a1467', text: 'Landing pages and interfaces that look sharp and turn visitors into customers. Designed for your brand, never a template.',
@@ -138,8 +142,8 @@ export const STEP_CARDS = [
   ['Launch', "Deploy, handover docs and 30 days of free fixes. Then I'm one message away.", '🚀', '#ed4025', '#fff'],
 ];
 export const STEPS_LOOP = [6, 3]; // Iterate goes back to Design
-export const STEPS_INTRO = 'No guesswork. Six phases, and you sign off each one before I move on.';
 
+// the contact letter's "I need ..." options; state holds the index, so it survives a language change
 export const NEEDS = ['a landing page', 'a web app', 'an e-commerce store', 'an AI or automation project', 'help with an existing project', 'something custom'];
 
 export const FAQ = [
@@ -252,3 +256,95 @@ export const NEXT_STEPS = [
   ['I reply instantly', "With questions, an opinion or a slot for a call. Or with a no, if I'm not what you need."],
   ['Scope in writing', 'You get the real scope and timeline before anything starts.'],
 ];
+
+/* Showreel scenes on the home page: big word, project name, colours */
+export const REEL_SCENES = [
+  { title: 'OLD.REPORT store', bg: '#d3ff43', ink: '#000', big: 'Checkout', glyph: '🛍️' },
+  { title: 'SBM Cargo Services', bg: '#1c2f5b', ink: '#ffc21a', big: 'Shipped', glyph: '🚢' },
+  { title: 'ppt-remote', bg: '#ed4025', ink: '#f197ea', big: 'Next slide', glyph: '✋' },
+  { title: 'AsOf: GST law RAG', bg: '#f197ea', ink: '#2a1467', big: 'As of', glyph: '🧠' },
+  { title: 'Video Reverse Engineer', bg: '#6130eb', ink: '#d3ff43', big: 'Viral edits', glyph: '🎬' },
+];
+
+// movie-poster portraits in public/about (600px WebP): [file, alt text]
+export const POSTERS = [
+  ['devfather', 'Pranav as The Devfather'],
+  ['creative-developer', 'Pranav in mirrored sunglasses: Creative Developer'],
+  ['lord-of-code', 'Pranav as Lord of Code'],
+  ['loop', 'Pranav the Coder in Loop'],
+  ['better-call-pranav', 'Better Call Pranav billboard poster'],
+  ['coder', 'Pranav as Coder'],
+  ['pranav-the-dev', 'Pranav the Dev'],
+  ['developer-club', 'Pranav in Developer Club'],
+];
+
+/* ---------- Interface text ----------
+   Every label, button and sentence the components print. {name} style placeholders are filled in
+   by the code; a | marks a line break. Translations replace these per language (src/locales). */
+export const UI = {
+  heroH1: 'Pranav T, creative developer: design, code and security. One developer.',
+  view: 'View',
+  homeAria: 'Pranav T, home',
+  openMenu: 'Open menu',
+  menu: 'Menu +',
+  close: 'Close ✕',
+  mobileNav: 'Mobile',
+  home: 'Home',
+  exploreBy: 'Explore by discipline',
+  letsTalk: "Let's talk",
+  language: 'Language',
+  footer: {
+    title: 'Got a project?',
+    intro: "Freelance web, backend and AI development for startups and small businesses. Tell me what you're building and I'll tell you honestly how I can help.",
+    emailMe: 'Email me', contact: 'Contact', start: 'Start a project', socials: 'Socials', sitemap: 'Sitemap',
+  },
+  whatIDo: 'What I do',
+  seeService: 'See {name}',
+  yes: 'Yes: ', no: 'No: ',
+  results: 'And the results.',
+  goodWork: 'Good-looking work',
+  project: 'Project ',
+  seeAll: 'See all',
+  faq: { aside: "Still not sure? It'd be odd if you weren't.", button: 'Put my mind at rest', title: 'Common|questions' },
+  statement: { line1: 'No fluff.', just: 'Just', shipped: 'shipped.', text: "Real code you can read, honest timelines and one person accountable for all of it. But don't take my word for it." },
+  fan: { eyebrow: 'What you can count on', title: 'Hear it from me.' },
+  lab: { label: 'Insights', title: 'Trade notes.', all: 'All insights' },
+  minRead: '{n} min read',
+  min: '{n} min',
+  letter: {
+    // {name} {company} {need} {goal} {phone} {email} become the lime blanks; | is a line break on wide screens
+    text: "Hi, I'm {name} and I work at {company}.| I need {need} because {goal}.| My phone number is {phone} and my email is {email}.",
+    yourName: 'your name', yourCompany: 'your company', yourGoal: 'what you want to achieve', yourPhone: 'your phone', yourEmail: 'your email',
+    note: 'No sales reps, no ticket numbers. I read every message myself and reply instantly.',
+    consent: "I'm happy to be contacted about this project",
+    send: "Send it, let's go",
+    sent: "Your email app should open now. If it doesn't, message me on LinkedIn.",
+    subject: 'Project enquiry: {need}',
+    mailHi: "Hi Pranav, I'm {name}.", mailHiCo: "Hi Pranav, I'm {name} and I work at {company}.",
+    mailNeed: 'I need {need}.', mailNeedWhy: 'I need {need} because {goal}.',
+    mailReach: 'Reach me at {email}.', mailReachPhone: 'Reach me at {email} or {phone}.',
+  },
+  work: { label: 'Selected projects', title: 'Work.', lead: 'Client websites, an online store, AI search and developer tools. All of them live, and most of the code is public so you can read how I build.', all: 'All the results.', more: 'More on GitHub →' },
+  services: { label: 'What I do', title: 'Services.', lead: 'Design, code, AI and the security to keep it all running. Pick one, or combine them into a single project with one person accountable for all of it.', hover: 'Hover to explore', start: 'Start a {name} project', how: 'How it works' },
+  contact: {
+    label: "Let's talk", title: 'Contact.',
+    lead: 'Fill in the blanks below, or reach me on {whatsapp}, {linkedin} or at {email}.',
+    details: 'Contact details', email: 'Email', phone: 'Phone', replies: 'Replies', instantly: 'Instantly', based: 'Based in', basedValue: 'Kozhikode, Kerala, India, and remote',
+    next: 'What happens next', nextTitle: 'No black holes.',
+  },
+  insights: { label: 'Insights', title: 'Trade notes.', lead: 'How real systems work under the hood: the decisions, the trade-offs and the bits that were harder than they looked.', aria: 'All insights', filter: 'Filter by topic', all: 'All' },
+  about: {
+    posters: 'Pranav as movie posters', portrait: 'Pranav T, creative developer', marquee: "What I don't do, and what I do",
+    how: 'How it works', howTitle: 'Four steps. No surprises.', orMessage: 'or message me on {linkedin}',
+  },
+  article: {
+    notFound: 'Article not found.', moved: 'It may have moved.', seeAll: 'See all insights', crumbs: 'Breadcrumb',
+    by: 'By', updated: 'Updated', short: 'Short answer', faq: 'Frequently asked questions', code: 'Read the code on GitHub ↗',
+    author: 'About the author',
+    bio: 'Freelance software engineer in Kozhikode, Kerala. I build websites, backends and AI tools, end to end. {work} or find me on {linkedin}.',
+    work: 'Work with me', toc: 'On this page', faqShort: 'FAQ', more: 'More articles',
+  },
+  notFound: 'Page not found',
+  // used by the prerendered pages and structured data
+  seo: { services: 'Services', selectedWork: 'Selected work', stack: 'Stack', offers: 'Freelance services', phoneWa: 'Phone and WhatsApp', translations: 'This page in other languages' },
+};

@@ -15,11 +15,12 @@ installScreensaver();
 installSmoothScroll();
 if (typeof history !== 'undefined' && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-export default function App() {
-  const [need, setNeed] = useState('a landing page');
+// basename is the language prefix ('/es'), so routes and links inside the app stay English paths
+export default function App({ basename }) {
+  const [need, setNeed] = useState(0); // index into NEEDS
   const props = { need, setNeed };
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <ScrollProgress />
       <Cursor />
       <Nav />

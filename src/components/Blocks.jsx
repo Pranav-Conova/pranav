@@ -3,8 +3,12 @@ import { gsap, useGSAP, ScrollTrigger, prefersReduced, onIntroDone } from '../li
 import { TLink } from './Chrome';
 import { ARTICLES, articleUrl, readMinutes } from '../articles';
 import {
-  HERO_PHRASES, INTRO, SERVICES, PROJECTS, FAQ, PROMISES, NEEDS, LINKS, CONTACT_EMAIL, projectLink,
+  HERO_PHRASES, COPY, SERVICES, PROJECTS, FAQ, PROMISES, NEEDS, LINKS, CONTACT_EMAIL, projectLink, UI, REEL_SCENES,
 } from '../data';
+import { lang, LOCALES, fmt, tokens } from '../i18n';
+
+// a line of text with | line breaks
+const lines = (s, br = <br />) => s.split('|').flatMap((l, i) => (i ? [<span key={'b' + i}>{br}</span>, l] : [l]));
 
 const rnd = (i, n, k) => { const s = Math.sin((i * 3.7 + n * .31 + k * 17.3) * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -40,9 +44,10 @@ export function Hero() {
 
     const split = text => {
       el.textContent = ''; const out = [];
+      const whole = LOCALES[lang].words; // Arabic letters join and Hindi carries marks: animate whole words there
       text.split(' ').forEach((word, wi, arr) => {
         const w = document.createElement('span'); w.style.cssText = 'display:inline-block;white-space:nowrap';
-        for (const ch of word) {
+        for (const ch of whole ? [word] : word) {
           const clip = document.createElement('span');
           clip.style.cssText = 'display:inline-block;clip-path:inset(-0.15em -0.5em -0.37em);vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em';
           const c = document.createElement('span');
@@ -79,7 +84,7 @@ export function Hero() {
         gsap.to(c, { y: 0, duration: .9, ease: 'elastic.out(1, 0.35)', delay: dipAt + .1 });
       });
     };
-    const letters = p => p.text.replace(/\s/g, '').length;
+    const letters = p => LOCALES[lang].words ? p.text.split(' ').length * 3 : p.text.replace(/\s/g, '').length;
     const enter = p => {
       show(p);
       chars = split(p.text);
@@ -117,7 +122,7 @@ export function Hero() {
   const first = HERO_PHRASES[0];
   return (
     <section className="hero wrap" ref={root}>
-      <h1 className="sr-only">Pranav T, creative developer: design, code and security. One developer.</h1>
+      <h1 className="sr-only">{UI.heroH1}</h1>
       <div className="hero-heading" aria-hidden="true">
         <span id="hero-rotator" ref={rotator} style={{ '--line-w': first.width }}>{first.text}</span>
         <div className="hero-icons" ref={box} style={{ '--icon-x': first.spot.x, '--icon-y': first.spot.y }}>
@@ -200,13 +205,6 @@ export function Reel() {
   );
 }
 
-const REEL_SCENES = [
-  { title: 'OLD.REPORT store', bg: '#d3ff43', ink: '#000', big: 'Checkout', glyph: '🛍️' },
-  { title: 'SBM Cargo Services', bg: '#1c2f5b', ink: '#ffc21a', big: 'Shipped', glyph: '🚢' },
-  { title: 'ppt-remote', bg: '#ed4025', ink: '#f197ea', big: 'Next slide', glyph: '✋' },
-  { title: 'AsOf: GST law RAG', bg: '#f197ea', ink: '#2a1467', big: 'As of', glyph: '🧠' },
-  { title: 'Video Reverse Engineer', bg: '#6130eb', ink: '#d3ff43', big: 'Viral edits', glyph: '🎬' },
-];
 
 /* ---------- INTRO: statement left, sticker composition right ---------- */
 export function Intro() {
@@ -223,7 +221,7 @@ export function Intro() {
   return (
     <section className="intro wrap" ref={text}>
       <div className="intro__grid">
-        <p className="intro__text word-reveal">{INTRO.split(' ').map((w, i) => <span className="word" key={i}>{w}&nbsp;</span>)}</p>
+        <p className="intro__text word-reveal">{COPY.intro.split(' ').map((w, i) => <span className="word" key={i}>{w}&nbsp;</span>)}</p>
         <div className="intro__art fade-up" ref={art} aria-hidden="true">
           <span style={{ fontSize: '9rem', left: '14%', top: '30%' }}>💻</span>
           <span style={{ fontSize: '4.5rem', left: '8%', top: '8%' }}>🌸</span>
@@ -237,7 +235,7 @@ export function Intro() {
 }
 
 /* ---------- SERVICES: hover-expanding pill accordion ---------- */
-export function ServicesAcc({ label = 'What I do', start = 1 }) {
+export function ServicesAcc({ label = UI.whatIDo, start = 1 }) {
   const acc = useRef(null);
   useGSAP(() => {
     const el = acc.current;
@@ -312,7 +310,7 @@ export function ServicesAcc({ label = 'What I do', start = 1 }) {
               <div className="acc-body">
                 <p className="acc-title acc-reveal" aria-hidden="true">{s.name}</p>
                 <p className="acc-text acc-reveal">{s.text}</p>
-                <TLink to={'/services#' + s.slug} className="btn btn--black acc-cta acc-reveal">See {s.name}</TLink>
+                <TLink to={'/services#' + s.slug} className="btn btn--black acc-cta acc-reveal">{fmt(UI.seeService, { name: s.name })}</TLink>
                 {/* a looping meme clip (like a GIF) when the service has one; otherwise the two-panel emoji meme */}
                 {s.gif ? (
                   <div className="acc-media acc-gif acc-reveal">
@@ -322,7 +320,7 @@ export function ServicesAcc({ label = 'What I do', start = 1 }) {
                   {s.meme.map(([ic, cap], i) => (
                     <div className={'meme__row' + (i ? ' meme__row--yes' : '')} key={cap}>
                       <span className="meme__ic" aria-hidden="true"><span>{ic}</span></span>
-                      <p className="meme__cap"><span className="sr-only">{i ? 'Yes: ' : 'No: '}</span>{cap}</p>
+                      <p className="meme__cap"><span className="sr-only">{i ? UI.yes : UI.no}</span>{cap}</p>
                     </div>
                   ))}
                 </figure>}
@@ -336,7 +334,7 @@ export function ServicesAcc({ label = 'What I do', start = 1 }) {
 }
 
 /* ---------- WORK: fitted giant title, sticky label, image + info rows ---------- */
-export function WorkCases({ items = PROJECTS.slice(0, 3), label = 'And the results.', title = 'Good-looking work', more = true }) {
+export function WorkCases({ items = PROJECTS.slice(0, 3), label = UI.results, title = UI.goodWork, more = true }) {
   // the popup's video plays while the row is hovered, and pauses once the popup has faded out
   const timers = useRef(new Map());
   const hover = on => e => {
@@ -365,7 +363,7 @@ export function WorkCases({ items = PROJECTS.slice(0, 3), label = 'And the resul
                 )}
               </div>
               <div className="case__info">
-                <p className="case__num"><span className="sr-only">Project </span>{i + 1}/{items.length}</p>
+                <p className="case__num"><span className="sr-only">{UI.project}</span>{i + 1}/{items.length}</p>
                 <div className="case__text">
                   <h3><a className="case__link" href={projectLink(p)} target="_blank" rel="noopener" data-cursor="view">{p.title}</a></h3>
                   <p className="case__desc">{p.text}</p>
@@ -375,7 +373,7 @@ export function WorkCases({ items = PROJECTS.slice(0, 3), label = 'And the resul
               </div>
             </article>
           ))}
-          {more && <TLink to="/work" className="btn btn--lime fade-up">See all</TLink>}
+          {more && <TLink to="/work" className="btn btn--lime fade-up">{UI.seeAll}</TLink>}
         </div>
       </div>
     </section>
@@ -390,11 +388,11 @@ export function Faq() {
     <section className="faq wrap" id="faq">
       <div className="faq__aside">
         <div className="faq__media fade-up"><Mock bg="#1c2f5b" screen="#eef1f7" ink="#6130eb" glyph="📊" /></div>
-        <p className="fade-up">Still not sure? It'd be odd if you weren't.</p>
-        <TLink to="/contact" className="btn btn--lime fade-up">Put my mind at rest</TLink>
+        <p className="fade-up">{UI.faq.aside}</p>
+        <TLink to="/contact" className="btn btn--lime fade-up">{UI.faq.button}</TLink>
       </div>
       <div>
-        <h2 className="faq__title reveal-text">Common<br />questions</h2>
+        <h2 className="faq__title reveal-text">{lines(UI.faq.title)}</h2>
         <div className="fade-up">
           {FAQ.map(([q, a], i) => (
             <div className={'faq__item' + (open === i ? ' is-open' : '')} key={q}>
@@ -414,12 +412,12 @@ export function Statement() {
     <section className="statement wrap">
       <div className="statement__inner">
         <h2 className="statement__title">
-          <span className="statement__line reveal-text">No fluff.</span>
+          <span className="statement__line reveal-text">{UI.statement.line1}</span>
           <span className="statement__line statement__line--fire reveal-text">
-            <span>Just</span><span className="statement__fire" aria-hidden="true">🔥</span><span>shipped.</span>
+            <span>{UI.statement.just}</span><span className="statement__fire" aria-hidden="true">🔥</span><span>{UI.statement.shipped}</span>
           </span>
         </h2>
-        <p className="statement__text fade-up">Real code you can read, honest timelines and one person accountable for all of it. But don't take my word for it.</p>
+        <p className="statement__text fade-up">{UI.statement.text}</p>
       </div>
     </section>
   );
@@ -469,14 +467,14 @@ export function Fan() {
       <div className="wrap">
         <header className="fan__head">
           <div className="fan__titles">
-            <p className="fan__eyebrow fade-up">What you can count on</p>
-            <h2 className="fan__title reveal-text">Hear it from me.</h2>
+            <p className="fan__eyebrow fade-up">{UI.fan.eyebrow}</p>
+            <h2 className="fan__title reveal-text">{UI.fan.title}</h2>
           </div>
           <a className="btn btn--lime fade-up" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
         </header>
       </div>
       <div className="fan__wrap">
-        <ul className="fan__list" ref={list} aria-label="What you can count on">
+        <ul className="fan__list" ref={list} aria-label={UI.fan.eyebrow}>
           {PROMISES.map((p, i) => (
             <li className="fan-card fade-up" key={i} tabIndex={0} style={{ '--bg': p.bg, '--fg': p.light ? '#fff' : '#000' }}>
               <figure className="fan-card__inner">
@@ -499,8 +497,8 @@ export function Lab({ items = ARTICLES }) {
   return (
     <section className="lab">
       <div className="wrap lab__head">
-        <div><p className="label fade-up">Insights</p><h2 className="title-xl reveal-text">Trade notes.</h2></div>
-        <TLink to="/insights" className="lab__more fade-up">All insights <span>→</span></TLink>
+        <div><p className="label fade-up">{UI.lab.label}</p><h2 className="title-xl reveal-text">{UI.lab.title}</h2></div>
+        <TLink to="/insights" className="lab__more fade-up">{UI.lab.all} <span className="flip">→</span></TLink>
       </div>
       <div className="lab__row">
         {items.map((a, i) => {
@@ -510,8 +508,8 @@ export function Lab({ items = ARTICLES }) {
               <div className="media" style={{ height: h }}><Mock bg={a.bg} screen="#fff" ink={a.bg === '#d3ff43' ? '#6130eb' : a.bg} glyph={a.glyph} /></div>
               {/* mobile only: a compact coloured tile replaces the mock window */}
               <span className="lab-card__tile" style={{ background: a.bg, color: isDark(a.bg) ? '#fff' : '#000' }} aria-hidden="true"><b>{String(i + 1).padStart(2, '0')}</b>{a.glyph}</span>
-              <div className="lab-card__txt"><h3>{a.title}</h3><small>{a.tags.slice(0, 2).join(' · ')} · {readMinutes(a)} min read</small></div>
-              <span className="lab-card__go" aria-hidden="true">→</span>
+              <div className="lab-card__txt"><h3>{a.title}</h3><small>{a.tags.slice(0, 2).join(' · ')} · {fmt(UI.minRead, { n: readMinutes(a) })}</small></div>
+              <span className="lab-card__go flip" aria-hidden="true">→</span>
             </TLink>
           );
         })}
@@ -523,33 +521,89 @@ export function Lab({ items = ARTICLES }) {
 /* ---------- CONTACT LETTER: centred sentence with lime bracket blanks ---------- */
 // tail: punctuation kept on the same line as its blank
 const Blank = ({ children, tail }) => { const b = <span className="blank">{children}</span>; return tail ? <span className="blank-keep">{b}{tail}</span> : b; };
+/* "I need ..." picker: a lime button inside the blank that opens a dark list of options.
+   Listbox pattern: arrows move, Enter/Space picks, Escape or a click outside closes. */
+function NeedPicker({ value, onChange }) {
+  const [open, setOpen] = useState(false);
+  const [hi, setHi] = useState(value);
+  const box = useRef(null), btn = useRef(null), list = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    setHi(value);
+    const out = e => { if (!box.current?.contains(e.target)) setOpen(false); };
+    document.addEventListener('pointerdown', out);
+    requestAnimationFrame(() => list.current?.focus());
+    return () => document.removeEventListener('pointerdown', out);
+  }, [open, value]);
+  const pick = i => { onChange(i); setOpen(false); btn.current?.focus(); };
+  const key = e => {
+    const n = NEEDS.length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); setHi(h => (h + 1) % n); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setHi(h => (h - 1 + n) % n); }
+    else if (e.key === 'Home') { e.preventDefault(); setHi(0); }
+    else if (e.key === 'End') { e.preventDefault(); setHi(n - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(hi); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { setOpen(false); if (e.key === 'Escape') btn.current?.focus(); }
+  };
+  return (
+    <span className={'picker' + (open ? ' is-open' : '')} ref={box}>
+      <button type="button" className="picker__btn" ref={btn} aria-haspopup="listbox" aria-expanded={open} aria-controls="need-list"
+        onClick={() => setOpen(o => !o)} onKeyDown={e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setOpen(true); } }}>
+        <span className="picker__value">{NEEDS[value] ?? NEEDS[0]}</span>
+        <svg className="picker__caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg>
+      </button>
+      {/* spans, not ul/li: the picker sits inside the letter's <p> */}
+      <span className="picker__list" id="need-list" role="listbox" ref={list} tabIndex={-1} hidden={!open}
+        aria-activedescendant={'need-' + hi} onKeyDown={key}>
+        {NEEDS.map((n, i) => (
+          <span key={i} id={'need-' + i} role="option" aria-selected={i === value} className={i === hi ? 'is-hi' : undefined}
+            onPointerEnter={() => setHi(i)} onClick={() => pick(i)}>{n}</span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 export function ContactLetter({ need, setNeed, bare = false }) {
+  const L = UI.letter;
   const [f, setF] = useState({ name: '', company: '', goal: '', phone: '', email: '', website: '', ok: false });
   const [sent, setSent] = useState(false);
   const set = k => e => setF(s => ({ ...s, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
   const submit = e => {
     e.preventDefault();
     if (f.website) return; // honeypot
-    const body = `Hi Pranav, I'm ${f.name}${f.company ? ' and I work at ' + f.company : ''}.\n\nI need ${need}${f.goal ? ' because ' + f.goal : ''}.\n\nReach me at ${f.email}${f.phone ? ' or ' + f.phone : ''}.`;
-    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Project enquiry: ' + need)}&body=${encodeURIComponent(body)}`;
+    const v = { ...f, need: NEEDS[need] ?? NEEDS[0] };
+    const body = [fmt(f.company ? L.mailHiCo : L.mailHi, v), fmt(f.goal ? L.mailNeedWhy : L.mailNeed, v), fmt(f.phone ? L.mailReachPhone : L.mailReach, v)].join('\n\n');
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(fmt(L.subject, v))}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
+  // the sentence is a template, so each language can put the blanks where its grammar needs them
+  const blanks = {
+    name: <input placeholder={L.yourName} required value={f.name} onChange={set('name')} />,
+    company: <input placeholder={L.yourCompany} value={f.company} onChange={set('company')} />,
+    need: <NeedPicker value={need} onChange={setNeed} />,
+    goal: <input name="goal" placeholder={L.yourGoal} value={f.goal} onChange={set('goal')} />,
+    phone: <input type="tel" placeholder={L.yourPhone} value={f.phone} onChange={set('phone')} />,
+    email: <input type="email" placeholder={L.yourEmail} required value={f.email} onChange={set('email')} />,
+  };
+  const toks = tokens(L.text), sentence = [];
+  toks.forEach((t, i) => {
+    if (typeof t === 'string') { sentence.push(...lines(t, <br className="br-lg" />).map((p, k) => (typeof p === 'string' ? p : <span key={i + '-' + k} style={{ display: 'contents' }}>{p}</span>))); return; }
+    // punctuation right after a blank stays on the blank's line
+    const next = toks[i + 1], tail = typeof next === 'string' ? next.match(/^[.,;:!?،؟।]+/)?.[0] : undefined;
+    if (tail) toks[i + 1] = next.slice(tail.length);
+    sentence.push(<Blank key={t.key} tail={tail}>{blanks[t.key]}</Blank>);
+  });
   return (
     <section className={'contact' + (bare ? ' contact--bare' : '')} id="contact-letter">
       <form className="wrap" onSubmit={submit}>
-        <p className="letter fade-up">
-          Hi, I'm <Blank><input placeholder="your name" required value={f.name} onChange={set('name')} /></Blank> and I work at{' '}
-          <Blank tail="."><input placeholder="your company" value={f.company} onChange={set('company')} /></Blank><br className="br-lg" />{' '}
-          I need <Blank><select value={need} onChange={e => setNeed(e.target.value)}>{NEEDS.map(n => <option key={n}>{n}</option>)}</select></Blank> because{' '}
-          <Blank tail="."><input name="goal" placeholder="what you want to achieve" value={f.goal} onChange={set('goal')} /></Blank><br className="br-lg" />{' '}
-          My phone number is <Blank><input type="tel" placeholder="your phone" value={f.phone} onChange={set('phone')} /></Blank> and my email is <Blank tail="."><input type="email" placeholder="your email" required value={f.email} onChange={set('email')} /></Blank>
-        </p>
+        <p className="letter fade-up">{sentence}</p>
         <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.website} onChange={set('website')} />
-        <p className="letter__note fade-up">No sales reps, no ticket numbers. I read every message myself and reply instantly.</p>
+        <p className="letter__note fade-up">{L.note}</p>
         <div className="letter__foot fade-up">
-          <label className="consent"><input type="checkbox" required checked={f.ok} onChange={set('ok')} /><span>I'm happy to be contacted about this project</span></label>
-          <button className="btn btn--lime" type="submit">Send it, let's go</button>
-          {sent && <p className="sent">Your email app should open now. If it doesn't, message me on LinkedIn.</p>}
+          <label className="consent"><input type="checkbox" required checked={f.ok} onChange={set('ok')} /><span>{L.consent}</span></label>
+          <button className="btn btn--lime" type="submit">{L.send}</button>
+          {sent && <p className="sent">{L.sent}</p>}
         </div>
       </form>
     </section>

@@ -353,4 +353,4 @@ export const readMinutes = a => {
   return Math.max(1, Math.round(text.split(/\s+/).length / 220));
 };
 export const articleUrl = a => '/insights/' + a.slug;
-export const formatDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const formatDate = (d, locale = 'en-GB') => new Date(d + 'T00:00:00Z').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

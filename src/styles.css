@@ -423,7 +423,8 @@ html.lenis{scroll-behavior:auto}
 .consent input:checked::after{transform:scale(1)}
 .consent input:active{transform:scale(.9)}
 .consent input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-.hp{position:absolute;left:-9999px}
+/* honeypot: clipped in place (an off-screen offset would widen right-to-left pages) */
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
 .sent{color:var(--lime);font-size:1.05rem}
 @media (max-width:700px){.blank input,.blank select{width:9rem}.blank input[name=goal]{width:12.5rem}}
 
@@ -769,3 +770,58 @@ html.lenis{scroll-behavior:auto}
   .foot__left{margin-bottom:2rem}
   .foot__copy{padding-top:2rem}
 }
+
+/* ---------- languages ---------- */
+.langs{list-style:none;margin:0;padding:0}
+.langs a[aria-current]{color:var(--lime);opacity:1}
+/* desktop nav: "EN" opens a small list */
+.lang-menu{position:relative}
+.lang-menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:.9rem;letter-spacing:.06em;padding:.35rem .7rem;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.lang-menu summary::-webkit-details-marker{display:none}
+.lang-menu[open] summary,.lang-menu summary:hover{opacity:1}
+.lang-menu__list{position:absolute;top:calc(100% + .6rem);inset-inline-end:0;min-width:11rem;display:grid;padding:.5rem;border-radius:1rem;background:#000;color:#fff;box-shadow:0 1rem 2.5rem rgb(0 0 0 / .4);border:1px solid rgba(255,255,255,.12)}
+.lang-menu__list a{display:block;padding:.55rem .8rem;border-radius:.6rem;font-size:1rem}
+.lang-menu__list a:hover{background:#1a1a1a}
+/* mobile menu: a row of codes under the links */
+.mnav__langs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.75rem}
+.mnav .mnav__langs a{font:600 .9rem/1 var(--font-sans);text-transform:uppercase;letter-spacing:.06em;padding:.55rem .8rem;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+.mnav .mnav__langs a[aria-current]{border-color:var(--lime)}
+.foot .foot__langs{grid-template-columns:1fr 1fr;column-gap:1rem}
+
+/* Hindi and Arabic: the display font (Anton) and body font have no Devanagari or Arabic letters,
+   so those pages use Noto, heavy for headings to keep the poster look */
+:lang(hi){--font-heading:"Anton","Noto Sans Devanagari",sans-serif;--font-sans:"Hanken Grotesk","Noto Sans Devanagari",system-ui,sans-serif}
+:lang(hi) :is(h1,h2,h3,.fit-title,.mnav a,.statement__title,.ab-display,.ab-statement__title,.cp-next__title,.fan__title,.title-xl,.hero-heading,.acc-tab,.acc-title,.reel__word){font-family:"Noto Sans Devanagari",sans-serif;font-weight:800;line-height:1.25}
+:lang(ar){--font-heading:"Noto Kufi Arabic",sans-serif;--font-sans:"Noto Sans Arabic","Hanken Grotesk",system-ui,sans-serif}
+:lang(ar) :is(h1,h2,h3,.fit-title,.mnav a,.statement__title,.ab-display,.ab-statement__title,.cp-next__title,.fan__title,.title-xl,.hero-heading,.acc-tab,.acc-title,.reel__word){font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;line-height:1.35}
+/* right-to-left: arrows point the other way */
+[dir=rtl] .flip{display:inline-block;transform:scaleX(-1)}
+[dir=rtl] .lab__row{padding-left:0;padding-right:var(--pad)}
+
+/* ---------- "I need ..." picker in the contact letter ---------- */
+.picker{position:relative;display:inline-flex}
+.picker__btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:13.5rem;padding:.2rem .5rem;cursor:pointer;font:500 clamp(.85rem,1vw,1rem) var(--font-sans);color:var(--lime);text-align:center}
+.picker__btn:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:.3rem}
+.picker__caret{flex:none;width:.7rem;height:.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.picker.is-open .picker__caret{transform:rotate(180deg)}
+.picker__list{display:block;position:absolute;z-index:30;top:calc(100% + .75rem);left:50%;translate:-50% 0;min-width:max(100%,17rem);max-width:min(22rem,calc(100vw - 2rem));margin:0;padding:.4rem;list-style:none;text-align:start;
+  background:#0c0420;border:1px solid rgba(211,255,67,.35);border-radius:1rem;box-shadow:0 1.25rem 3rem rgb(0 0 0 / .55);outline:none;
+  font:500 1rem/1.35 var(--font-sans);color:#fff;animation:picker-in .22s cubic-bezier(.22,1,.36,1)}
+.picker__list[hidden]{display:none}
+.picker__list [role=option]{display:block;position:relative;padding:.7rem 2.2rem .7rem .9rem;border-radius:.65rem;cursor:pointer;transition:background-color .15s}
+.picker__list .is-hi{background:rgba(255,255,255,.08)}
+.picker__list [aria-selected=true]{color:var(--lime)}
+.picker__list [aria-selected=true]::after{content:"";position:absolute;inset-inline-end:.9rem;top:50%;width:.8rem;height:.8rem;translate:0 -50%;background:var(--lime);clip-path:polygon(14% 52%,0 66%,38% 100%,100% 22%,86% 8%,38% 72%)}
+@keyframes picker-in{from{opacity:0;transform:translateY(-.4rem)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.picker__list{animation:none}}
+@media (max-width:700px){.picker__btn{min-width:9rem}}
+
+/* ---------- phones: lines between projects, and before each result, so the list scans quickly ---------- */
+@media (max-width:900px){
+  .case{margin-bottom:0;padding-block:2.25rem;border-top:1px solid rgba(255,255,255,.22)}
+  .work-list > div > .case:first-child{border-top:0;padding-top:0}
+  .work-list > div > .case:last-of-type{border-bottom:1px solid rgba(255,255,255,.22);margin-bottom:2rem}
+  .case .metric{padding-top:1rem;border-top:1px dashed rgba(255,255,255,.22)}
+}
+/* the letter's reveal transform makes it its own layer; lift it above the note below while the list is open */
+.letter:has(.picker.is-open){position:relative;z-index:40}
