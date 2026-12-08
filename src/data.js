@@ -45,10 +45,10 @@ export const MENU = {
   services: [
     { slug: 'craft', name: 'Craft', sub: 'Interfaces, UX/UI and design', ic: '✦' },
     { slug: 'code', name: 'Code', sub: 'Websites, apps and APIs', ic: '</>' },
-    { slug: 'automate', name: 'Automate', sub: 'AI that does real work', ic: '◎' },
+    { slug: 'automate', name: 'Automate', sub: 'AI agents and automation', ic: '◎' },
     { slug: 'shield', name: 'Shield', sub: 'Security from day one', ic: '⛨' },
   ],
-  chips: [['Landing pages', 'craft'], ['UX/UI', 'craft'], ['Websites', 'code'], ['Online stores', 'code'], ['Web apps', 'code'], ['AI & RAG', 'automate'], ['Automation', 'automate'], ['Audits', 'shield']],
+  chips: [['Landing pages', 'craft'], ['UX/UI', 'craft'], ['Websites', 'code'], ['Online stores', 'code'], ['Web apps', 'code'], ['AI agents', 'automate'], ['AI & RAG', 'automate'], ['Automation', 'automate'], ['Audits', 'shield']],
   cards: [
     { to: '/work', bg: '#f197ea', fg: '#000', float: '🐺', late: true, title: 'See my work', text: 'Online stores, business websites, AI search and developer tools, all live today.', link: 'Browse projects' },
     { to: '/contact', bg: '#6130eb', fg: '#fff', float: '🐱', title: 'Something in mind? Tell me.', text: "Tell me what you're building. I'll reply instantly with honest next steps.", link: 'Start a project' },
@@ -68,15 +68,15 @@ export const SERVICES = [
     meme: [['🙅','Using the same free template as 40,000 other sites'],['😎',"A landing page that looks like your brand, not everyone’s"]],
     items: ['Landing pages', 'UI / UX design', 'Design systems', 'Responsive layouts', 'Copy structure & CTAs'] },
   { slug: 'code', name: 'Code', bg: '#d9d9d9', glyph: '</>', mockBg: '#ed4025', artAlt: 'Illustration: a code editor, a terminal showing a successful deploy and a shop on a phone', text: 'Websites, online shops, web apps and the APIs behind them. Fast, secure and built to keep working after launch.',
-    long: 'Full-stack builds in TypeScript, Python and Go: from a marketing site to an e-commerce backend with payments, auth and cloud deploys. Clean code you can hand to any developer later.',
+    long: 'Full stack web development in TypeScript, Python and Go: from a marketing site to an e-commerce backend with payments, auth and cloud deploys. Clean code you can hand to any developer later.',
     gif: '/services/code.mp4', gifAlt: 'Meme: a monkey typing furiously on a laptop',
     meme: [['🙅','“It works on my machine”'],['😎',"It works on your customers’ machines. All of them."]],
     items: ['Web apps & dashboards', 'E-commerce & payments', 'REST APIs', 'Auth & user roles', 'AWS / Render deploys'] },
-  { slug: 'automate', name: 'Automate', bg: '#d3ff43', glyph: '◎', mockBg: '#6130eb', artAlt: 'Illustration: documents flowing into an AI, an answer with numbered citations and an automated pipeline', text: 'AI that does real work: chat over your documents, search with citations, review bots and pipelines that save hours.',
-    long: 'Practical AI, not demos. Retrieval-augmented search over your own documents, LLM agents that plug into your tools, and pipelines that remove repetitive manual work.',
+  { slug: 'automate', name: 'Automate', bg: '#d3ff43', glyph: '◎', mockBg: '#6130eb', artAlt: 'Illustration: documents flowing into an AI, an answer with numbered citations and an automated pipeline', text: 'AI that does real work: AI agents, chat over your documents, search with citations, review bots and AI automation that saves hours.',
+    long: 'Practical AI, not demos. AI agents that plug into your tools, retrieval-augmented (RAG) search over your own documents, and AI automation with n8n and Python that removes repetitive manual work.',
     gif: '/services/automate.mp4', gifAlt: 'Meme: a woman at an office desk with a humanoid robot working right behind her',
     meme: [['🙅','Copy-pasting from 200 PDFs by hand every Friday'],['😎','Asking the PDFs and getting the answer with a citation']],
-    items: ['RAG & document Q&A', 'LLM agents & bots', 'PDF & data extraction', 'Workflow automation', 'Cost & quality tuning'] },
+    items: ['AI agents & bots', 'RAG & document Q&A', 'n8n & workflow automation', 'PDF & data extraction', 'Cost & quality tuning'] },
   { slug: 'shield', name: 'Shield', bg: '#ffffff', glyph: '⛨', mockBg: '#000', artAlt: 'Illustration: a shield with a padlock, a 99.9% uptime chart and a verified 2FA code', text: 'Launch safely and stay healthy: secure auth, reviews, monitoring and maintenance after go-live.',
     long: 'Shipping is the start. I harden logins and APIs, review code before it reaches production, set up monitoring and backups, and keep things patched month after month.',
     gif: '/services/shield.mp4', gifAlt: 'Meme: a person in a balaclava typing code like a movie hacker',
@@ -149,6 +149,8 @@ export const NEEDS = ['a landing page', 'a web app', 'an e-commerce store', 'an 
 export const FAQ = [
   ['How fast can you start?', "Usually within a week. Small projects like landing pages can start in 2–3 days. I'll tell you my real availability on our first call."],
   ['Do I own the code?', 'Yes, 100%. Everything lives in your own GitHub and hosting accounts from day one. No lock-in.'],
+  ['Do you build AI agents and AI automation?', 'Yes. I build AI agents that work inside your tools, RAG search over your documents with citations, and AI automation with n8n and Python. Recent examples: an AI code-review agent that cut defects by 80% and an LLM test generator that took QA writing from an hour to 5 minutes.'],
+  ['Can I hire you as a freelance web developer?', 'Yes. I build websites, landing pages, online stores and web apps end to end, from design to deployment, for startups and small businesses in India and worldwide.'],
   ['What tech do you use?', 'Whatever fits the job. Most often TypeScript, React, Python (FastAPI), Go, PostgreSQL, AWS and Render. For AI: LLM APIs, pgvector and RAG pipelines.'],
   ['Can you work with my existing codebase?', 'Yes. I start with a short paid audit so I understand your code before I change it, then fix or extend it.'],
   ['How do I pay for a project?', '50% upfront and 50% on delivery, or split into milestones for bigger builds. Bank transfer, PayPal and Wise.'],
@@ -156,10 +158,10 @@ export const FAQ = [
   ['Where are you based?', "Kozhikode, Kerala, India (IST), and I work remotely worldwide. I overlap with Europe, the Middle East and Asia, and with US mornings for calls."],
 ];
 
-export const STACK = ['TypeScript', 'React', 'Python', 'FastAPI', 'Django', 'Go', 'PostgreSQL', 'pgvector', 'AWS Lambda', 'S3', 'Docker', 'WebRTC', 'LLMs & RAG', 'LangGraph', 'MCP', 'n8n', 'Razorpay', 'Clerk'];
+export const STACK = ['TypeScript', 'React', 'Python', 'FastAPI', 'Django', 'Go', 'PostgreSQL', 'pgvector', 'AWS Lambda', 'S3', 'Docker', 'WebRTC', 'LLMs & RAG', 'AI agents', 'LangGraph', 'MCP', 'n8n', 'Razorpay', 'Clerk'];
 
 export const ABOUT = {
-  lead: "I'm Pranav, a creative developer who builds things people actually use: online stores, AI search engines, developer tools and the odd experiment.",
+  lead: "I'm Pranav, a full stack web developer and AI engineer who builds things people actually use: online stores, AI agents, AI search engines, developer tools and the odd experiment.",
   body: [
     'I work directly with founders and small teams. You get one person who can design the interface, write the backend, wire up payments and add AI, without the coordination cost of a team.',
     'Everything I build is meant to be handed over: readable code, docs, and accounts that belong to you. Much of my work is open source, so you can read exactly how I build before we ever talk.',
@@ -171,9 +173,9 @@ export const ABOUT = {
    SITE.url: EDIT to your real domain before deploying (no trailing slash).
    It is used for canonical links, Open Graph tags and sitemap.xml. */
 export const SITE = {
-  url: 'https://pranavt.com',
+  url: 'https://www.pranavt.com',
   name: 'Pranav T',
-  role: 'Creative Developer',
+  role: 'Web Developer & AI Engineer',
   locale: 'en_IN',
   image: '/og-image.jpg',
   location: 'India',
@@ -181,18 +183,18 @@ export const SITE = {
 
 // per-page <title> and meta description (keep titles under ~60 chars, descriptions under ~155)
 export const PAGES = {
-  '/': { title: 'Pranav T — Freelance Creative Developer: Websites, Apps & AI',
-    description: 'Freelance creative developer from India. I design and build websites, online stores, web apps, APIs and AI automations, securely, from one person.' },
-  '/work': { title: 'Work — Websites, Stores & AI Projects | Pranav T',
+  '/': { title: 'Pranav T — Freelance Web Developer & AI Developer, India',
+    description: 'Freelance web developer and AI engineer in Kerala, India. I build websites, online stores, web apps, AI agents and AI automation, end to end and secure.' },
+  '/work': { title: 'Work — Websites, Online Stores & AI Projects | Pranav T',
     description: 'Selected projects by Pranav T: the OLD.REPORT clothing store, the SBM Cargo website, ppt-remote, AsOf GST RAG and Video Reverse Engineer.' },
-  '/services': { title: 'Services — Design, Development, AI & Security | Pranav T',
-    description: 'Landing pages and UX/UI, websites and web apps, e-commerce, AI and RAG automation, and security reviews. Freelance services from Pranav T.' },
-  '/about': { title: 'About Pranav T — Creative Developer',
-    description: 'Pranav T is a creative developer who designs interfaces, builds APIs and ships AI features. One person from first sketch to launch and aftercare.' },
+  '/services': { title: 'Services — Web Development, AI Agents & Automation | Pranav T',
+    description: 'Website and web app development, e-commerce, landing page design, AI agents, RAG and AI automation (n8n), plus security reviews. Freelance, from India.' },
+  '/about': { title: 'About Pranav T — Web Developer & AI Engineer',
+    description: 'Pranav T is a full stack web developer and AI engineer in Kozhikode, Kerala: interfaces, APIs, AI agents and automation, from first sketch to launch.' },
   '/insights': { title: 'Insights on RAG, Kubernetes and Backends | Pranav T',
     description: 'Practical write-ups on time-aware RAG, scaling WebSockets on Kubernetes, and how containers share a kernel. By Pranav T.' },
-  '/contact': { title: 'Contact — Start a Freelance Project | Pranav T',
-    description: 'Tell me what you are building. I reply instantly with honest next steps for your website, web app or AI project.' },
+  '/contact': { title: 'Contact — Hire a Web & AI Developer | Pranav T',
+    description: 'Hire a freelance web developer and AI developer. Tell me about your website, web app, AI agent or automation project; I reply with honest next steps.' },
 };
 
 /* ---------- About page (layout follows doko's about page; the words are mine) ---------- */
@@ -282,7 +284,7 @@ export const POSTERS = [
    Every label, button and sentence the components print. {name} style placeholders are filled in
    by the code; a | marks a line break. Translations replace these per language (src/locales). */
 export const UI = {
-  heroH1: 'Pranav T, creative developer: design, code and security. One developer.',
+  heroH1: 'Pranav T, freelance web developer and AI engineer: design, code and security. One developer.',
   view: 'View',
   homeAria: 'Pranav T, home',
   openMenu: 'Open menu',
@@ -334,7 +336,7 @@ export const UI = {
   },
   insights: { label: 'Insights', title: 'Trade notes.', lead: 'How real systems work under the hood: the decisions, the trade-offs and the bits that were harder than they looked.', aria: 'All insights', filter: 'Filter by topic', all: 'All' },
   about: {
-    posters: 'Pranav as movie posters', portrait: 'Pranav T, creative developer', marquee: "What I don't do, and what I do",
+    posters: 'Pranav as movie posters', portrait: 'Pranav T, web developer and AI engineer', marquee: "What I don't do, and what I do",
     how: 'How it works', howTitle: 'Four steps. No surprises.', orMessage: 'or message me on {linkedin}',
   },
   article: {
