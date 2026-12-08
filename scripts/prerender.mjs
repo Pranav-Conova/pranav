@@ -43,7 +43,7 @@ const FONTS = {
   ar: 'https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;800&family=Noto+Sans+Arabic:wght@400;500;600&display=swap',
 };
 const ROUTES = [...Object.keys(PAGES), ...ARTICLES.map(articleUrl)];
-const inlineText = t => t.replace(/\*\*([^*]+)\*\*/g, '$1');
+const inlineText = t => t.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1');
 const blockText = ([type, a, c]) => ({
   h2: () => '## ' + a, p: () => inlineText(a), note: () => '> ' + inlineText(a),
   ul: () => a.map(t => '- ' + inlineText(t)).join('\n'), ol: () => a.map((t, i) => `${i + 1}. ${inlineText(t)}`).join('\n'),
@@ -57,8 +57,9 @@ function build(l) {
   const abs = p => absIn(p, l), href = p => lp(p, l);
   const A = UI.article, minRead = a => fmt(UI.minRead, { n: readMinutes(a) });
 
+  const served = ['United Kingdom', 'United States', 'United Arab Emirates', 'India'].map(name => ({ '@type': 'Country', name }));
   const contact = { '@type': 'ContactPoint', contactType: 'sales', email: D.CONTACT_EMAIL, telephone: D.CONTACT_PHONE, url: LINKS.whatsapp,
-    areaServed: 'Worldwide', availableLanguage: ['English', 'Malayalam', 'Hindi'] };
+    areaServed: served, availableLanguage: ['English', 'Malayalam', 'Hindi'] };
   const person = {
     '@type': 'Person', '@id': absIn('/#person', DEFAULT), name: SITE.name, jobTitle: SITE.role, url: abs('/'), image: LINKS.avatar,
     sameAs: D.SOCIALS.filter(([n]) => n !== 'WhatsApp').map(([, u]) => u), knowsAbout: STACK, email: 'mailto:' + D.CONTACT_EMAIL, telephone: D.CONTACT_PHONE,
@@ -69,7 +70,7 @@ function build(l) {
   const personRef = { '@id': absIn('/#person', DEFAULT) };
   const business = {
     '@type': 'ProfessionalService', '@id': absIn('/#business', DEFAULT), name: `${SITE.name}, ${SITE.role}`, url: abs('/'),
-    image: absIn(SITE.image, DEFAULT), founder: personRef, areaServed: 'Worldwide', priceRange: '$',
+    image: absIn(SITE.image, DEFAULT), founder: personRef, areaServed: served, priceRange: '$',
     email: D.CONTACT_EMAIL, telephone: D.CONTACT_PHONE, contactPoint: contact, sameAs: D.SOCIALS.map(([, u]) => u),
     address: { '@type': 'PostalAddress', addressLocality: 'Kozhikode', addressRegion: 'Kerala', addressCountry: 'IN' },
     description: PAGES['/'].description, availableLanguage: LANGS,
@@ -95,7 +96,8 @@ function build(l) {
   const nav = `<nav><a href="${href('/')}">${esc(UI.home)}</a> ` + D.NAV.map(([n, h]) => `<a href="${href(h)}">${esc(n)}</a>`).join(' ') + '</nav>';
   const langNav = route => `<nav aria-label="${esc(UI.seo.translations)}"><ul>${LANGS.map(c => `<li><a href="${lp(route, c)}" hreflang="${c}" lang="${c}">${esc(LOCALES[c].name)}</a></li>`).join('')}</ul></nav>`;
 
-  const inlineHtml = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  const inlineHtml = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, x, u) => `<a href="${/^https?:/.test(u) ? u : href(u)}">${x}</a>`);
   const blockHtml = ([type, a, c]) => ({
     h2: () => `<h2>${esc(a)}</h2>`, p: () => `<p>${inlineHtml(a)}</p>`, note: () => `<aside>${inlineHtml(a)}</aside>`,
     ul: () => '<ul>' + a.map(t => `<li>${inlineHtml(t)}</li>`).join('') + '</ul>',
@@ -259,7 +261,7 @@ fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI
 const llms = [
   `# ${SITE.name}`, '',
   `> ${PAGES['/'].description}`, '',
-  `Pranav T is a freelance software engineer based in ${D.LOCATION}, working remotely worldwide. He designs and builds websites, online stores, web apps, REST APIs and AI tools (RAG, LLM automation, MCP), from first sketch to deployment. Contact: ${D.CONTACT_EMAIL}, phone and WhatsApp ${D.CONTACT_PHONE}. The site is available in ${LANGS.map(c => LOCALES[c].name).join(', ')}.`, '',
+  `Pranav T is a freelance software engineer based in ${D.LOCATION}, working remotely with clients in the United Kingdom, the United States, the United Arab Emirates and India. He does website design and development, online stores, web apps, REST APIs, AI agents and AI automation (RAG, n8n, LLM tools, MCP), from first sketch to deployment. Contact: ${D.CONTACT_EMAIL}, phone and WhatsApp ${D.CONTACT_PHONE}. The site is available in ${LANGS.map(c => LOCALES[c].name).join(', ')}.`, '',
   '## Pages',
   ...Object.entries(PAGES).map(([r, m]) => `- [${m.title}](${absIn(r, DEFAULT)}): ${m.description}`), '',
   '## Articles',
