@@ -518,9 +518,14 @@ export function Lab({ items = ARTICLES }) {
   );
 }
 
-/* ---------- CONTACT LETTER: centred sentence with lime bracket blanks ---------- */
+/* ---------- CONTACT LETTER: a letter with blanks. Phones: lime underlined blanks in the sentence's own size.
+   Wide screens: lime brackets with a small placeholder; typed text grows to the sentence size. ---------- */
+// mirror: an invisible copy of the value (or placeholder) that sizes the blank to its content
 // tail: punctuation kept on the same line as its blank
-const Blank = ({ children, tail }) => { const b = <span className="blank">{children}</span>; return tail ? <span className="blank-keep">{b}{tail}</span> : b; };
+const Blank = ({ children, mirror, tail }) => {
+  const b = <span className="blank">{mirror !== undefined && <span className="blank__mirror" aria-hidden="true">{mirror}</span>}{children}</span>;
+  return tail ? <span className="blank-keep">{b}{tail}</span> : b;
+};
 /* "I need ..." picker: a lime button inside the blank that opens a dark list of options.
    Listbox pattern: arrows move, Enter/Space picks, Escape or a click outside closes. */
 function NeedPicker({ value, onChange }) {
@@ -566,45 +571,53 @@ function NeedPicker({ value, onChange }) {
 
 export function ContactLetter({ need, setNeed, bare = false }) {
   const L = UI.letter;
-  const [f, setF] = useState({ name: '', company: '', goal: '', phone: '', email: '', website: '', ok: false });
+  const [f, setF] = useState({ name: '', nick: '', company: '', role: '', goal: '', phone: '', email: '', website: '', ok: false });
   const [sent, setSent] = useState(false);
   const set = k => e => setF(s => ({ ...s, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
   const submit = e => {
     e.preventDefault();
     if (f.website) return; // honeypot
     const v = { ...f, need: NEEDS[need] ?? NEEDS[0] };
-    const body = [fmt(f.company ? L.mailHiCo : L.mailHi, v), fmt(f.goal ? L.mailNeedWhy : L.mailNeed, v), fmt(f.phone ? L.mailReachPhone : L.mailReach, v)].join('\n\n');
+    const hi = [fmt(f.company ? L.mailHiCo : L.mailHi, v), f.role && fmt(L.mailRole, v), f.nick && fmt(L.mailNick, v)].filter(Boolean).join(' ');
+    const body = [hi, fmt(f.goal ? L.mailNeedWhy : L.mailNeed, v), fmt(f.phone ? L.mailReachPhone : L.mailReach, v)].join('\n\n');
     location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(fmt(L.subject, v))}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
+  const field = (k, ph, extra = {}) => [<input className="blank__input" size={1} name={k} placeholder={ph} value={f[k]} onChange={set(k)} {...extra} />, f[k] || ph];
   // the sentence is a template, so each language can put the blanks where its grammar needs them
   const blanks = {
-    name: <input placeholder={L.yourName} required value={f.name} onChange={set('name')} />,
-    company: <input placeholder={L.yourCompany} value={f.company} onChange={set('company')} />,
-    need: <NeedPicker value={need} onChange={setNeed} />,
-    goal: <input name="goal" placeholder={L.yourGoal} value={f.goal} onChange={set('goal')} />,
-    phone: <input type="tel" placeholder={L.yourPhone} value={f.phone} onChange={set('phone')} />,
-    email: <input type="email" placeholder={L.yourEmail} required value={f.email} onChange={set('email')} />,
+    name: field('name', L.yourName, { required: true, autoComplete: 'name' }),
+    nick: field('nick', L.yourNick, { autoComplete: 'nickname' }),
+    company: field('company', L.yourCompany, { autoComplete: 'organization' }),
+    role: field('role', L.yourRole, { autoComplete: 'organization-title' }),
+    need: [<NeedPicker value={need} onChange={setNeed} />],
+    goal: field('goal', L.yourGoal),
+    phone: field('phone', L.yourPhone, { type: 'tel', autoComplete: 'tel' }),
+    email: field('email', L.yourEmail, { type: 'email', required: true, autoComplete: 'email' }),
   };
-  const toks = tokens(L.text), sentence = [];
+  // | is a line break on wide screens, || a paragraph gap
+  const toks = tokens(L.text.replace(/\|\|/g, ' {para}')), sentence = [];
   toks.forEach((t, i) => {
     if (typeof t === 'string') { sentence.push(...lines(t, <br className="br-lg" />).map((p, k) => (typeof p === 'string' ? p : <span key={i + '-' + k} style={{ display: 'contents' }}>{p}</span>))); return; }
+    if (t.key === 'para') { sentence.push(<span key={'para' + i} className="br-para" />); return; }
+    if (!blanks[t.key]) return;
     // punctuation right after a blank stays on the blank's line
-    const next = toks[i + 1], tail = typeof next === 'string' ? next.match(/^[.,;:!?،؟।]+/)?.[0] : undefined;
+    const next = toks[i + 1], tail = typeof next === 'string' ? next.match(/^[.,;:!?]+/)?.[0] : undefined;
     if (tail) toks[i + 1] = next.slice(tail.length);
-    sentence.push(<Blank key={t.key} tail={tail}>{blanks[t.key]}</Blank>);
+    const [el, mirror] = blanks[t.key];
+    sentence.push(<Blank key={t.key} mirror={mirror} tail={tail}>{el}</Blank>);
   });
   return (
     <section className={'contact' + (bare ? ' contact--bare' : '')} id="contact-letter">
       <form className="wrap" onSubmit={submit}>
         <p className="letter fade-up">{sentence}</p>
         <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.website} onChange={set('website')} />
-        <p className="letter__note fade-up">{L.note}</p>
         <div className="letter__foot fade-up">
-          <label className="consent"><input type="checkbox" required checked={f.ok} onChange={set('ok')} /><span>{L.consent}</span></label>
           <button className="btn btn--lime" type="submit">{L.send}</button>
+          <label className="consent"><input type="checkbox" required checked={f.ok} onChange={set('ok')} /><span>{L.consent}</span></label>
           {sent && <p className="sent">{L.sent}</p>}
         </div>
+        <p className="letter__note fade-up">{L.note}</p>
       </form>
     </section>
   );
