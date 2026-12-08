@@ -401,24 +401,39 @@ html.lenis{scroll-behavior:auto}
 }
 
 /* ---------- contact letter ---------- */
-.contact{background:linear-gradient(180deg,#000 0%,#000 18%,#1b0c45 45%,#3d1d97 75%,#5a2be0 100%);padding-block:138px;text-align:center}
-.letter{font-size:clamp(1.6rem,3.75vw,3.375rem);line-height:1.6;font-weight:500;max-width:76rem;margin-inline:auto}
-.blank{display:inline-flex;align-items:center;position:relative;vertical-align:middle;margin-inline:.15em}
+.contact{background:linear-gradient(180deg,#000 0%,#000 18%,#1b0c45 45%,#3d1d97 75%,#5a2be0 100%);padding-block:138px;text-align:start}
+/* phones: blanks are lime underlines in the sentence's own size, each as wide as its text */
+.letter{font-size:clamp(1.5rem,3.75vw,3.375rem);line-height:1.25;font-weight:400;text-wrap:pretty;overflow-wrap:anywhere}
+.blank{display:inline-grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;max-width:100%;vertical-align:baseline;color:var(--lime)}
 .blank-keep{white-space:nowrap}
-.blank::before,.blank::after{content:"";width:.28em;height:1.05em;border:2px solid var(--lime);flex:none}
-.blank::before{border-right:0}
-.blank::after{border-left:0}
-.blank input,.blank select{font:500 clamp(.85rem,1vw,1rem) var(--font-sans);color:var(--lime);background:transparent;border:0;outline:none;text-align:center;width:13.5rem;padding:.2rem .4rem;appearance:none;-webkit-appearance:none}
-.blank select option{color:#000}
-.blank input::placeholder{color:var(--lime);opacity:1}
-.blank:focus-within::before,.blank:focus-within::after{border-color:#fff}
-.letter__note{font-size:clamp(1rem,1.6vw,1.5rem);color:rgba(255,255,255,.7);margin-top:3rem}
-.letter__foot{display:flex;flex-direction:column;align-items:center;gap:1.6rem;margin-top:2rem;font-size:1.05rem}
+.blank__mirror,.blank__input,.blank .picker{grid-area:1/2}
+.blank__mirror,.blank__input{font:inherit;line-height:inherit;letter-spacing:inherit;padding:0 .125rem;box-sizing:border-box}
+.blank__mirror{visibility:hidden;white-space:pre;overflow:hidden;min-width:4ch}
+.blank__input{width:100%;min-width:0;margin:0;background:transparent;border:0;border-radius:0;color:inherit;text-align:center;outline:none;box-shadow:inset 0 -.125rem 0 currentColor;caret-color:currentColor;appearance:none;-webkit-appearance:none}
+.blank__input::placeholder{color:inherit;opacity:1}
+.blank:has(.blank__input:not(:placeholder-shown)) .blank__mirror{min-width:0}
+.br-para{display:none}
+/* wide screens: lime brackets, small placeholder; typed text grows to the sentence size */
+@media (min-width:1024px){
+  .letter{line-height:1.34}
+  .blank{vertical-align:-.12em}
+  .blank::before,.blank::after{content:"";grid-row:1;width:.2em;height:1.02em;border:solid currentColor;border-width:.059em 0;transition:border-color .25s}
+  .blank::before{grid-column:1;border-left-width:.073em}
+  .blank::after{grid-column:3;border-right-width:.073em}
+  .blank:focus-within::before,.blank:focus-within::after{border-color:#fff}
+  .blank__mirror{min-width:13.5625rem}
+  .blank__mirror,.blank__input{font-size:1rem;line-height:1.2}
+  .blank__input{box-shadow:none}
+  .blank:has(.blank__input:not(:placeholder-shown)) .blank__mirror,.blank__input:not(:placeholder-shown){font-size:1em;line-height:1.1}
+  .br-para{display:block;height:.85em}
+}
+.letter__note{font-size:.95rem;line-height:1.5;color:rgba(255,255,255,.6);margin-top:2.5rem}
+.letter__foot{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 1.75rem;margin-top:clamp(3rem,6vw,5rem);font-size:1rem}
+.letter__foot .sent{flex-basis:100%;margin:0}
 /* consent: a pill with a custom lime checkbox, in the same style as the letter's lime blanks */
-.consent{display:inline-flex;align-items:center;gap:.8rem;padding:.7rem 1.2rem .7rem .8rem;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.06);cursor:pointer;text-align:left;line-height:1.35;transition:border-color .25s,background-color .25s}
+.consent{display:inline-flex;align-items:center;gap:.7rem;cursor:pointer;text-align:start;line-height:1.35;color:rgba(255,255,255,.85)}
 .consent span{text-wrap:balance}
-.consent:hover{border-color:rgba(255,255,255,.6)}
-.consent:has(input:checked){border-color:var(--lime);background:rgba(211,255,67,.1)}
+.consent:hover{color:#fff}
 .consent input{appearance:none;-webkit-appearance:none;flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;margin:0;border:1.5px solid rgba(255,255,255,.75);border-radius:.45rem;background:transparent;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s}
 .consent input::after{content:"";width:.8rem;height:.8rem;background:#000;clip-path:polygon(14% 52%,0 66%,38% 100%,100% 22%,86% 8%,38% 72%);transform:scale(0);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
 .consent input:checked{background:var(--lime);border-color:var(--lime)}
@@ -428,7 +443,6 @@ html.lenis{scroll-behavior:auto}
 /* honeypot: clipped in place (an off-screen offset would widen right-to-left pages) */
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
 .sent{color:var(--lime);font-size:1.05rem}
-@media (max-width:700px){.blank input,.blank select{width:9rem}.blank input[name=goal]{width:12.5rem}}
 
 /* ---------- footer ---------- */
 .site-footer{background:#000;padding-block:40px 64px}
@@ -449,7 +463,7 @@ html.lenis{scroll-behavior:auto}
 }
 
 .br-lg{display:none}
-@media (min-width:1024px){.br-lg{display:inline}.letter{line-height:1.55}}
+@media (min-width:1024px){.br-lg{display:inline}}
 
 /* ---------- Services hover menu (desktop) ---------- */
 .site-nav{--nav-bg:#000;--nav-fg:#fff;--nav-row:#141414;--nav-grey:#8c8c8c;--nav-scrim:rgb(0 0 0 / .45);--nav-ease:cubic-bezier(.22,1,.36,1)}
@@ -532,6 +546,7 @@ html.lenis{scroll-behavior:auto}
 .ab-hero__title{max-width:72.5rem;margin:0;font:400 clamp(3.5rem,9.72vw,8.75rem)/.95 var(--font-heading);text-transform:uppercase;text-wrap:balance}
 .ab-hero__intro{max-width:70rem;margin-top:1rem;text-wrap:balance}
 .ab-hero__facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;margin:1rem 0 0;padding:0;list-style:none;font-size:1rem;line-height:1.5;opacity:.6}
+.ab-hero__cv{margin:1.75rem 0 0;display:flex;justify-content:center}
 .ab-strip{overflow:hidden;padding-top:1.875rem;padding-bottom:clamp(4.5rem,8.33vw,7.5rem)}
 .ab-strip__track{display:flex;width:max-content;animation:ab-marquee 60s linear infinite;will-change:transform}
 .ab-strip__set{--strip-gap:clamp(.75rem,1.67vw,1.5rem);display:flex;flex:none;align-items:center;gap:var(--strip-gap);padding-right:var(--strip-gap)}
@@ -748,9 +763,9 @@ html.lenis{scroll-behavior:auto}
   .faq__title{margin-bottom:2rem}
   .statement,.fan{padding-block:3.5rem}
   .contact{padding-block:5rem}
-  .letter__note{margin-top:2rem;font-size:.95rem;line-height:1.5;max-width:20rem;margin-inline:auto}
+  .letter__note{margin-top:2rem;font-size:.9rem}
   .letter__foot{gap:1rem;margin-top:1.75rem}
-  .consent{width:100%;max-width:22rem;border-radius:1rem;padding:.9rem 1rem;font-size:.95rem}
+  .consent{font-size:.95rem}
   .letter__foot .btn{width:100%;max-width:22rem;padding-block:1rem}
   .page-hero{padding-block:7.5rem 2.5rem}
   .page-hero__lead{margin-top:1.5rem}
@@ -805,11 +820,13 @@ html.lenis{scroll-behavior:auto}
 
 /* ---------- "I need ..." picker in the contact letter ---------- */
 .picker{position:relative;display:inline-flex}
-.picker__btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:13.5rem;padding:.2rem .5rem;cursor:pointer;font:500 clamp(.85rem,1vw,1rem) var(--font-sans);color:var(--lime);text-align:center}
+.picker__btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.3em;max-width:100%;padding:0 .125rem;cursor:pointer;font:inherit;line-height:inherit;color:var(--lime);text-align:center;box-shadow:inset 0 -.125rem 0 currentColor}
+@media (min-width:1024px){.picker__btn{min-width:13.5625rem;font-size:1rem;line-height:1.2;box-shadow:none}}
 .picker__btn:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:.3rem}
-.picker__caret{flex:none;width:.7rem;height:.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.picker__caret{flex:none;width:.45em;height:.32em;min-width:.7rem;min-height:.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .picker.is-open .picker__caret{transform:rotate(180deg)}
-.picker__list{display:block;position:absolute;z-index:30;top:calc(100% + .75rem);left:50%;translate:-50% 0;min-width:max(100%,17rem);max-width:min(22rem,calc(100vw - 2rem));margin:0;padding:.4rem;list-style:none;text-align:start;
+.picker__list{display:block;position:absolute;z-index:30;top:calc(100% + .75rem);left:50%;translate:-50% 0;
+  min-width:max(100%,17rem);max-width:min(22rem,calc(100vw - 2rem));margin:0;padding:.4rem;list-style:none;text-align:start;
   background:#0c0420;border:1px solid rgba(211,255,67,.35);border-radius:1rem;box-shadow:0 1.25rem 3rem rgb(0 0 0 / .55);outline:none;
   font:500 1rem/1.35 var(--font-sans);color:#fff;animation:picker-in .22s cubic-bezier(.22,1,.36,1)}
 .picker__list[hidden]{display:none}
@@ -819,7 +836,7 @@ html.lenis{scroll-behavior:auto}
 .picker__list [aria-selected=true]::after{content:"";position:absolute;inset-inline-end:.9rem;top:50%;width:.8rem;height:.8rem;translate:0 -50%;background:var(--lime);clip-path:polygon(14% 52%,0 66%,38% 100%,100% 22%,86% 8%,38% 72%)}
 @keyframes picker-in{from{opacity:0;transform:translateY(-.4rem)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.picker__list{animation:none}}
-@media (max-width:700px){.picker__btn{min-width:9rem}}
+@media (max-width:1023px){.picker__list{left:0;translate:none}}
 
 /* ---------- phones: lines between projects, and before each result, so the list scans quickly ---------- */
 @media (max-width:900px){

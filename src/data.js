@@ -14,6 +14,8 @@ export const LINKS = {
 };
 export const X_HANDLE = '@Susumo_conova';
 // profiles shown in the footer and contact page, and listed as sameAs for search engines
+export const CV_URL = '/Pranav_T_Resume.pdf';
+
 export const SOCIALS = [
   ['LinkedIn', LINKS.linkedin, 'me-pranav'],
   ['GitHub', LINKS.github, 'Pranav-Conova'],
@@ -316,22 +318,23 @@ export const UI = {
   minRead: '{n} min read',
   min: '{n} min',
   letter: {
-    // {name} {company} {need} {goal} {phone} {email} become the lime blanks; | is a line break on wide screens
-    text: "Hi, I'm {name} and I work at {company}.| I need {need} because {goal}.| My phone number is {phone} and my email is {email}.",
-    yourName: 'your name', yourCompany: 'your company', yourGoal: 'what you want to achieve', yourPhone: 'your phone', yourEmail: 'your email',
+    // {name} {nick} {company} {role} {need} {goal} {email} {phone} become the lime blanks; | is a line break on wide screens, || a paragraph gap
+    text: 'Hi Pranav, my name is {name}| but my friends call me {nick}| I work at {company} as {role}||We need {need}| because {goal} You can write to me at {email} or call me on {phone}',
+    yourName: 'your full name', yourNick: 'what they call you', yourCompany: 'your company', yourRole: 'your role', yourGoal: 'the reason', yourPhone: 'your phone', yourEmail: 'you@company.com',
     note: 'No sales reps, no ticket numbers. I read every message myself and reply instantly.',
     consent: "I'm happy to be contacted about this project",
     send: "Send it, let's go",
     sent: "Your email app should open now. If it doesn't, message me on LinkedIn.",
     subject: 'Project enquiry: {need}',
-    mailHi: "Hi Pranav, I'm {name}.", mailHiCo: "Hi Pranav, I'm {name} and I work at {company}.",
+    mailHi: "Hi Pranav, I'm {name}.", mailHiCo: "Hi Pranav, I'm {name} and I work at {company}.", mailRole: 'My role: {role}.', mailNick: 'Friends call me {nick}.',
     mailNeed: 'I need {need}.', mailNeedWhy: 'I need {need} because {goal}.',
     mailReach: 'Reach me at {email}.', mailReachPhone: 'Reach me at {email} or {phone}.',
   },
   work: { label: 'Selected projects', title: 'Work.', lead: 'Client websites, an online store, AI search and developer tools. All of them live, and most of the code is public so you can read how I build.', all: 'All the results.', more: 'More on GitHub →' },
   services: { label: 'What I do', title: 'Services.', lead: 'Design, code, AI and the security to keep it all running. Pick one, or combine them into a single project with one person accountable for all of it.', start: 'Start a {name} project', how: 'How it works' },
+  cv: 'Download CV (PDF)',
   contact: {
-    label: "Let's talk", title: 'Contact.',
+    label: "Let's talk", title: 'Contact.', cvLabel: 'CV',
     lead: 'Fill in the blanks below, or reach me on {whatsapp}, {linkedin} or at {email}.',
     details: 'Contact details', email: 'Email', phone: 'Phone', replies: 'Replies', instantly: 'Instantly', based: 'Based in', basedValue: 'Kozhikode, Kerala, India, and remote',
     next: 'What happens next', nextTitle: 'No black holes.',
