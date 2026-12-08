@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useReveals, useFitText } from '../lib/motion';
 import { PageHero, ContactLetter, Faq } from '../components/Blocks';
-import { LINKS, SOCIALS, CONTACT_EMAIL, CONTACT_PHONE, NEXT_STEPS, UI } from '../data';
+import { LINKS, SOCIALS, CONTACT_EMAIL, CONTACT_PHONE, NEXT_STEPS, UI, CV_URL } from '../data';
 import { tokens } from '../i18n';
 
 export default function Contact({ need, setNeed }) {
@@ -13,6 +13,7 @@ export default function Contact({ need, setNeed }) {
     [C.email, <a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>],
     [C.phone, <a href={'tel:' + CONTACT_PHONE.replace(/\s/g, '')}>{CONTACT_PHONE}</a>],
     ...SOCIALS.map(([name, url, label]) => [name, <a href={url} target="_blank" rel="me noopener">{label}</a>]),
+    [C.cvLabel, <a href={CV_URL} download>{UI.cv}</a>],
     [C.replies, C.instantly],
     [C.based, C.basedValue],
   ];

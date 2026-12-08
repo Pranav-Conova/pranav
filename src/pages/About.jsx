@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, prefersReduced, onIntroDone, useReveals, useFitText } from '../lib/motion';
 import { TLink } from '../components/Chrome';
-import { ABOUT, ABOUT_PAGE as A, STEP_CARDS, STACK, LINKS, POSTERS, UI } from '../data';
+import { ABOUT, ABOUT_PAGE as A, STEP_CARDS, STACK, LINKS, POSTERS, UI, CV_URL } from '../data';
 import { tokens } from '../i18n';
 
 
@@ -25,6 +25,7 @@ function AbHero() {
           <div className="page-hero__clip"><h1 className="ab-hero__title hero-line">{A.hero.title}</h1></div>
           <p className="ab-intro ab-hero__intro fade-up">{A.hero.intro}</p>
           <ul className="ab-hero__facts fade-up">{A.hero.facts.map(f => <li key={f}>{f}</li>)}</ul>
+          <p className="ab-hero__cv fade-up"><a className="btn btn--lime" href={CV_URL} download>{UI.cv}</a></p>
         </div>
       </section>
       <div className="ab-strip" role="group" aria-label={UI.about.posters}>
