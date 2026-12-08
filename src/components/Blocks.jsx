@@ -571,15 +571,14 @@ function NeedPicker({ value, onChange }) {
 
 export function ContactLetter({ need, setNeed, bare = false }) {
   const L = UI.letter;
-  const [f, setF] = useState({ name: '', nick: '', company: '', role: '', goal: '', phone: '', email: '', website: '', ok: false });
+  const [f, setF] = useState({ name: '', company: '', goal: '', phone: '', email: '', website: '', ok: false });
   const [sent, setSent] = useState(false);
   const set = k => e => setF(s => ({ ...s, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
   const submit = e => {
     e.preventDefault();
     if (f.website) return; // honeypot
     const v = { ...f, need: NEEDS[need] ?? NEEDS[0] };
-    const hi = [fmt(f.company ? L.mailHiCo : L.mailHi, v), f.role && fmt(L.mailRole, v), f.nick && fmt(L.mailNick, v)].filter(Boolean).join(' ');
-    const body = [hi, fmt(f.goal ? L.mailNeedWhy : L.mailNeed, v), fmt(f.phone ? L.mailReachPhone : L.mailReach, v)].join('\n\n');
+    const body = [fmt(f.company ? L.mailHiCo : L.mailHi, v), fmt(f.goal ? L.mailNeedWhy : L.mailNeed, v), fmt(f.phone ? L.mailReachPhone : L.mailReach, v)].join('\n\n');
     location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(fmt(L.subject, v))}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
@@ -587,9 +586,7 @@ export function ContactLetter({ need, setNeed, bare = false }) {
   // the sentence is a template, so each language can put the blanks where its grammar needs them
   const blanks = {
     name: field('name', L.yourName, { required: true, autoComplete: 'name' }),
-    nick: field('nick', L.yourNick, { autoComplete: 'nickname' }),
     company: field('company', L.yourCompany, { autoComplete: 'organization' }),
-    role: field('role', L.yourRole, { autoComplete: 'organization-title' }),
     need: [<NeedPicker value={need} onChange={setNeed} />],
     goal: field('goal', L.yourGoal),
     phone: field('phone', L.yourPhone, { type: 'tel', autoComplete: 'tel' }),
