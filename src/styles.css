@@ -402,21 +402,16 @@ html.lenis{scroll-behavior:auto}
 
 /* ---------- contact letter ---------- */
 .contact{background:linear-gradient(180deg,#000 0%,#000 18%,#1b0c45 45%,#3d1d97 75%,#5a2be0 100%);padding-block:138px;text-align:center}
-/* a centred letter with lime bracket blanks on every screen: small placeholder, typed text grows to the sentence size */
-.letter{font-size:clamp(1.5rem,3.75vw,3.375rem);line-height:1.45;font-weight:400;max-width:76rem;margin-inline:auto;text-wrap:balance;overflow-wrap:anywhere}
-.blank{display:inline-grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;max-width:100%;vertical-align:-.12em;color:var(--lime)}
+/* a centred letter on every screen: each blank is lime text in the sentence's own size with a lime underline, as wide as its text */
+.letter{font-size:clamp(1.5rem,3.75vw,3.375rem);line-height:1.4;font-weight:500;max-width:76rem;margin-inline:auto;text-wrap:balance;overflow-wrap:anywhere}
+.blank{display:inline-grid;grid-template-columns:minmax(0,1fr);max-width:100%;vertical-align:baseline;color:var(--lime);margin-inline:.05em}
 .blank-keep{white-space:nowrap}
-.blank::before,.blank::after{content:"";grid-row:1;width:.2em;height:1.02em;border:solid currentColor;border-width:max(.059em,2px) 0;transition:border-color .25s}
-.blank::before{grid-column:1;border-left-width:max(.073em,2.5px)}
-.blank::after{grid-column:3;border-right-width:max(.073em,2.5px)}
-.blank:focus-within::before,.blank:focus-within::after{border-color:#fff}
-.blank__mirror,.blank__input,.blank .picker{grid-area:1/2}
-.blank__mirror,.blank__input{font:inherit;font-size:clamp(.8rem,1vw,1rem);line-height:1.2;letter-spacing:inherit;padding:0 .3rem;box-sizing:border-box}
-.blank__mirror{visibility:hidden;white-space:pre;overflow:hidden;min-width:min(13.5625rem,46vw)}
-.blank__input{width:100%;min-width:0;margin:0;background:transparent;border:0;border-radius:0;color:inherit;text-align:center;outline:none;caret-color:currentColor;appearance:none;-webkit-appearance:none}
+.blank__mirror,.blank__input,.blank .picker{grid-area:1/1}
+.blank__mirror,.blank__input{font:inherit;line-height:1.15;letter-spacing:inherit;padding:0 .1em;box-sizing:border-box}
+.blank__mirror{visibility:hidden;white-space:pre;overflow:hidden;min-width:3ch}
+.blank__input{width:100%;min-width:0;margin:0;background:transparent;border:0;border-radius:0;color:inherit;text-align:center;outline:none;box-shadow:inset 0 calc(-1 * max(.07em,2px)) 0 currentColor;caret-color:currentColor;appearance:none;-webkit-appearance:none;transition:box-shadow .2s,color .2s}
 .blank__input::placeholder{color:inherit;opacity:1}
-.blank:has(.blank__input:not(:placeholder-shown)) .blank__mirror,.blank__input:not(:placeholder-shown){font-size:1em;line-height:1.1}
-.blank:has(.blank__input:not(:placeholder-shown)) .blank__mirror{min-width:0}
+.blank__input:focus{box-shadow:inset 0 calc(-1 * max(.07em,2px)) 0 #fff}
 .br-para{display:none}
 @media (min-width:1024px){
   .letter{line-height:1.34}
@@ -815,9 +810,9 @@ html.lenis{scroll-behavior:auto}
 
 /* ---------- "I need ..." picker in the contact letter ---------- */
 .picker{position:relative;display:inline-flex}
-.picker__btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;max-width:100%;min-width:min(13.5625rem,46vw);padding:0 .3rem;cursor:pointer;font:inherit;font-size:clamp(.8rem,1vw,1rem);line-height:1.2;color:var(--lime);text-align:center}
+.picker__btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.2em;max-width:100%;padding:0 .1em;cursor:pointer;font:inherit;line-height:1.15;color:var(--lime);text-align:center;box-shadow:inset 0 calc(-1 * max(.07em,2px)) 0 currentColor}
 .picker__btn:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:.3rem}
-.picker__caret{flex:none;width:.7rem;height:.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.picker__caret{flex:none;width:.4em;height:.28em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .picker.is-open .picker__caret{transform:rotate(180deg)}
 .picker__list{display:block;position:absolute;z-index:30;top:calc(100% + .75rem);left:50%;translate:-50% 0;
   min-width:max(100%,17rem);max-width:min(22rem,calc(100vw - 2rem));margin:0;padding:.4rem;list-style:none;text-align:start;
