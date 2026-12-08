@@ -263,7 +263,7 @@ fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI
 const llms = [
   `# ${SITE.name}`, '',
   `> ${PAGES['/'].description}`, '',
-  `Pranav T is a freelance software engineer based in ${D.LOCATION}, working remotely with clients in the United Kingdom, the United States, the United Arab Emirates and India. He does website design and development, online stores, web apps, REST APIs, AI agents and AI automation (RAG, n8n, LLM tools, MCP), from first sketch to deployment. He is also open to full-time Software Engineer, AI Engineer and Full Stack Developer roles (remote or on-site) and can join immediately; he was previously a Software Engineer at Nucore Software Solutions (2025–2026). Contact: ${D.CONTACT_EMAIL}, phone and WhatsApp ${D.CONTACT_PHONE}. The site is available in ${LANGS.map(c => LOCALES[c].name).join(', ')}.`, '',
+  `Pranav T is a freelance software engineer based in ${D.LOCATION}, working remotely with clients in the United Kingdom, the United States, the United Arab Emirates and India. He does website design and development, online stores, web apps, REST APIs, AI agents and AI automation (RAG, n8n, LLM tools, MCP), from first sketch to deployment. He is also open to full-time Software Engineer, AI Engineer and Full Stack Developer roles (remote or on-site) and can join immediately; he was previously a Software Engineer at Nucore Software Solutions (2025–2026). Contact: ${D.CONTACT_EMAIL}, phone and WhatsApp ${D.CONTACT_PHONE}. CV (PDF): ${SITE.url}${D.CV_URL}. The site is available in ${LANGS.map(c => LOCALES[c].name).join(', ')}.`, '',
   '## Pages',
   ...Object.entries(PAGES).map(([r, m]) => `- [${m.title}](${absIn(r, DEFAULT)}): ${m.description}`), '',
   '## Articles',
