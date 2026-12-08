@@ -48,7 +48,7 @@ export const MENU = {
     { slug: 'automate', name: 'Automate', sub: 'AI agents and automation', ic: '◎' },
     { slug: 'shield', name: 'Shield', sub: 'Security from day one', ic: '⛨' },
   ],
-  chips: [['Landing pages', 'craft'], ['UX/UI', 'craft'], ['Websites', 'code'], ['Online stores', 'code'], ['Web apps', 'code'], ['AI agents', 'automate'], ['AI & RAG', 'automate'], ['Automation', 'automate'], ['Audits', 'shield']],
+  chips: [['Website design', 'craft'], ['Landing pages', 'craft'], ['UX/UI', 'craft'], ['Websites', 'code'], ['Online stores', 'code'], ['Web apps', 'code'], ['AI agents', 'automate'], ['AI & RAG', 'automate'], ['Automation', 'automate'], ['Audits', 'shield']],
   cards: [
     { to: '/work', bg: '#f197ea', fg: '#000', float: '🐺', late: true, title: 'See my work', text: 'Online stores, business websites, AI search and developer tools, all live today.', link: 'Browse projects' },
     { to: '/contact', bg: '#6130eb', fg: '#fff', float: '🐱', title: 'Something in mind? Tell me.', text: "Tell me what you're building. I'll reply instantly with honest next steps.", link: 'Start a project' },
@@ -62,11 +62,11 @@ export const COPY = {
 };
 
 export const SERVICES = [
-  { slug: 'craft', name: 'Craft', bg: '#f197ea', glyph: '✦', mockBg: '#2a1467', artAlt: 'Illustration: a landing page being designed, with a pen path, colour swatches and a type sample', text: 'Landing pages and interfaces that look sharp and turn visitors into customers. Designed for your brand, never a template.',
-    long: 'Good design is the fastest way to look bigger than you are. I design clean, focused interfaces and landing pages around one goal: getting the right visitor to take the next step.',
+  { slug: 'craft', name: 'Craft', bg: '#f197ea', glyph: '✦', mockBg: '#2a1467', artAlt: 'Illustration: a landing page being designed, with a pen path, colour swatches and a type sample', text: 'Website design, landing pages and interfaces that look sharp and turn visitors into customers. Designed for your brand, never a template.',
+    long: 'Good design is the fastest way to look bigger than you are. I do website design, landing pages and UI/UX around one goal: getting the right visitor to take the next step.',
     gif: '/services/craft.mp4', gifFit: 'contain', gifAlt: 'Meme: a client leans over a designer and points at the screen, directing every click',
     meme: [['🙅','Using the same free template as 40,000 other sites'],['😎',"A landing page that looks like your brand, not everyone’s"]],
-    items: ['Landing pages', 'UI / UX design', 'Design systems', 'Responsive layouts', 'Copy structure & CTAs'] },
+    items: ['Website design', 'Landing pages', 'UI / UX design', 'Design systems', 'Responsive layouts', 'Copy structure & CTAs'] },
   { slug: 'code', name: 'Code', bg: '#d9d9d9', glyph: '</>', mockBg: '#ed4025', artAlt: 'Illustration: a code editor, a terminal showing a successful deploy and a shop on a phone', text: 'Websites, online shops, web apps and the APIs behind them. Fast, secure and built to keep working after launch.',
     long: 'Full stack web development in TypeScript, Python and Go: from a marketing site to an e-commerce backend with payments, auth and cloud deploys. Clean code you can hand to any developer later.',
     gif: '/services/code.mp4', gifAlt: 'Meme: a monkey typing furiously on a laptop',
@@ -118,7 +118,7 @@ export const PROMISES = [
   { q: 'You talk to the person writing the code. Always.', who: 'Direct line', sub: 'No account managers', bg: '#f197ea', ic: '💬' },
   { q: 'A live preview link every week, so you can steer.', who: 'Weekly demos', sub: 'See progress early', bg: '#d3ff43', ic: '🔗' },
   { q: 'Everything lives in your accounts from day one.', who: 'You own it', sub: 'No lock-in', bg: '#d9d9d9', ic: '🔑' },
-  { q: 'Instant replies, even after launch.', who: 'Fast replies', sub: 'IST, overlaps EU & US', bg: '#6130eb', ic: '⚡', light: true },
+  { q: 'Instant replies, even after launch.', who: 'Fast replies', sub: 'Overlaps UK, UAE & US', bg: '#6130eb', ic: '⚡', light: true },
   { q: 'Thirty days of free fixes after go-live.', who: 'Aftercare', sub: 'Then one message away', bg: '#f197ea', ic: '🛟' },
   { q: 'Readable, documented code any developer can pick up.', who: 'Clean handover', sub: 'Docs included', bg: '#ed4025', ic: '📚' },
   { q: 'Honest advice, even when it means a smaller project.', who: 'No upselling', sub: 'Right-sized work', bg: '#d3ff43', ic: '🤝' },
@@ -150,12 +150,13 @@ export const FAQ = [
   ['How fast can you start?', "Usually within a week. Small projects like landing pages can start in 2–3 days. I'll tell you my real availability on our first call."],
   ['Do I own the code?', 'Yes, 100%. Everything lives in your own GitHub and hosting accounts from day one. No lock-in.'],
   ['Do you build AI agents and AI automation?', 'Yes. I build AI agents that work inside your tools, RAG search over your documents with citations, and AI automation with n8n and Python. Recent examples: an AI code-review agent that cut defects by 80% and an LLM test generator that took QA writing from an hour to 5 minutes.'],
-  ['Can I hire you as a freelance web developer?', 'Yes. I build websites, landing pages, online stores and web apps end to end, from design to deployment, for startups and small businesses in India and worldwide.'],
+  ['Can I hire you as a freelance web developer?', 'Yes. I build websites, landing pages, online stores and web apps end to end, from design to deployment, for startups and small businesses in the UK, US, UAE and India.'],
+  ['Do you work with clients in the UK, US and UAE?', 'Yes, most of my freelance work is remote. India is 1.5 hours ahead of the UAE, so we share almost the whole working day. I overlap with UK mornings and early afternoons, and with US East Coast mornings for calls. Payment is by bank transfer, PayPal or Wise.'],
   ['What tech do you use?', 'Whatever fits the job. Most often TypeScript, React, Python (FastAPI), Go, PostgreSQL, AWS and Render. For AI: LLM APIs, pgvector and RAG pipelines.'],
   ['Can you work with my existing codebase?', 'Yes. I start with a short paid audit so I understand your code before I change it, then fix or extend it.'],
   ['How do I pay for a project?', '50% upfront and 50% on delivery, or split into milestones for bigger builds. Bank transfer, PayPal and Wise.'],
   ['What if I need changes after launch?', 'Bugs are fixed free for 30 days. After that, I stay one message away for fixes and new features.'],
-  ['Where are you based?', "Kozhikode, Kerala, India (IST), and I work remotely worldwide. I overlap with Europe, the Middle East and Asia, and with US mornings for calls."],
+  ['Where are you based?', "Kozhikode, Kerala, India (IST), and I work remotely worldwide. I work with clients in the UK, US and UAE: almost a full working-day overlap with Dubai and Abu Dhabi, UK mornings and early afternoons, and US mornings for calls."],
 ];
 
 export const STACK = ['TypeScript', 'React', 'Python', 'FastAPI', 'Django', 'Go', 'PostgreSQL', 'pgvector', 'AWS Lambda', 'S3', 'Docker', 'WebRTC', 'LLMs & RAG', 'AI agents', 'LangGraph', 'MCP', 'n8n', 'Razorpay', 'Clerk'];
@@ -183,18 +184,18 @@ export const SITE = {
 
 // per-page <title> and meta description (keep titles under ~60 chars, descriptions under ~155)
 export const PAGES = {
-  '/': { title: 'Pranav T — Freelance Web Developer & AI Developer, India',
-    description: 'Freelance web developer and AI engineer in Kerala, India. I build websites, online stores, web apps, AI agents and AI automation, end to end and secure.' },
+  '/': { title: 'Pranav T — Website Design, Web Development & AI Agents',
+    description: 'Freelance web developer and AI engineer for businesses in the UK, US and UAE: website design, online stores, web apps, AI agents and AI automation.' },
   '/work': { title: 'Work — Websites, Online Stores & AI Projects | Pranav T',
     description: 'Selected projects by Pranav T: the OLD.REPORT clothing store, the SBM Cargo website, ppt-remote, AsOf GST RAG and Video Reverse Engineer.' },
-  '/services': { title: 'Services — Web Development, AI Agents & Automation | Pranav T',
-    description: 'Website and web app development, e-commerce, landing page design, AI agents, RAG and AI automation (n8n), plus security reviews. Freelance, from India.' },
+  '/services': { title: 'Website Design, Development & AI Automation | Pranav T',
+    description: 'Website design and development, e-commerce, web apps, AI agents, AI chatbots, RAG and AI automation (n8n) for UK, US and UAE businesses. One developer.' },
   '/about': { title: 'About Pranav T — Web Developer & AI Engineer',
-    description: 'Pranav T is a full stack web developer and AI engineer in Kozhikode, Kerala: interfaces, APIs, AI agents and automation, from first sketch to launch.' },
-  '/insights': { title: 'Insights on RAG, Kubernetes and Backends | Pranav T',
-    description: 'Practical write-ups on time-aware RAG, scaling WebSockets on Kubernetes, and how containers share a kernel. By Pranav T.' },
+    description: 'Pranav T is a full stack web developer and AI engineer in Kerala, India: websites, APIs, AI agents and automation, for clients in the UK, US and UAE.' },
+  '/insights': { title: 'Insights on AI Agents, RAG and Web Development | Pranav T',
+    description: 'Practical write-ups on AI agents vs AI automation, time-aware RAG, scaling WebSockets on Kubernetes and how containers share a kernel. By Pranav T.' },
   '/contact': { title: 'Contact — Hire a Web & AI Developer | Pranav T',
-    description: 'Hire a freelance web developer and AI developer. Tell me about your website, web app, AI agent or automation project; I reply with honest next steps.' },
+    description: 'Hire a freelance web developer and AI developer from the UK, US or UAE. Tell me about your website, AI agent or automation project; I reply fast.' },
 };
 
 /* ---------- About page (layout follows doko's about page; the words are mine) ---------- */
