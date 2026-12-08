@@ -318,15 +318,15 @@ export const UI = {
   minRead: '{n} min read',
   min: '{n} min',
   letter: {
-    // {name} {nick} {company} {role} {need} {goal} {email} {phone} become the lime blanks; | is a line break on wide screens, || a paragraph gap
-    text: 'Hi Pranav, my name is {name}| but my friends call me {nick}| I work at {company} as {role}||We need {need}| because {goal} You can write to me at {email} or call me on {phone}',
-    yourName: 'your full name', yourNick: 'what they call you', yourCompany: 'your company', yourRole: 'your role', yourGoal: 'the reason', yourPhone: 'your phone', yourEmail: 'you@company.com',
+    // {name} {company} {need} {goal} {phone} {email} become the lime blanks; | is a line break on wide screens
+    text: "Hi, I'm {name} and I work at {company}.| I need {need} because {goal}.| My phone number is {phone} and my email is {email}.",
+    yourName: 'your name', yourCompany: 'your company', yourGoal: 'what you want to achieve', yourPhone: 'your phone', yourEmail: 'your email',
     note: 'No sales reps, no ticket numbers. I read every message myself and reply instantly.',
     consent: "I'm happy to be contacted about this project",
     send: "Send it, let's go",
     sent: "Your email app should open now. If it doesn't, message me on LinkedIn.",
     subject: 'Project enquiry: {need}',
-    mailHi: "Hi Pranav, I'm {name}.", mailHiCo: "Hi Pranav, I'm {name} and I work at {company}.", mailRole: 'My role: {role}.', mailNick: 'Friends call me {nick}.',
+    mailHi: "Hi Pranav, I'm {name}.", mailHiCo: "Hi Pranav, I'm {name} and I work at {company}.",
     mailNeed: 'I need {need}.', mailNeedWhy: 'I need {need} because {goal}.',
     mailReach: 'Reach me at {email}.', mailReachPhone: 'Reach me at {email} or {phone}.',
   },
