@@ -12,6 +12,74 @@
 
 export const ARTICLES = [
   {
+    slug: 'ai-agents-vs-ai-automation-for-business',
+    bg: '#d3ff43', glyph: '🤖',
+    imageAlt: 'Illustration: a fixed automation pipeline of three steps next to an AI agent choosing between tools, and a question asking which one a business needs',
+    title: 'AI agents vs AI automation: which one does your business actually need?',
+    seoTitle: 'AI Agents vs AI Automation: Which to Choose? | Pranav T',
+    description: 'AI automation follows fixed steps; an AI agent decides its next step. How to choose between them, where each fails, and real examples for small businesses.',
+    date: '2026-12-09', updated: '2026-12-09',
+    tags: ['AI agents', 'AI automation', 'n8n', 'LLMs', 'For business'],
+    answer: 'AI automation runs the same steps every time, with an AI model doing one job inside them, such as reading an invoice or sorting an email. An AI agent is given a goal and a set of tools, and decides its own next step until the goal is met. Choose AI automation when the process is the same every time; it is cheaper, faster and easier to test. Choose an AI agent only when each case needs different steps. Most businesses should start with automation and add an agent for the parts that need judgement.',
+    body: [
+      ['h2', 'What is AI automation?'],
+      ['p', 'AI automation is a workflow with fixed steps where one or more steps use an AI model. The order never changes: a trigger fires, data moves through the same steps, and the result lands in the same place.'],
+      ['p', 'A typical example: a supplier emails a PDF invoice, an AI model reads the amount, date and VAT number, the workflow checks them against the purchase order, and the result goes into your accounting software. The AI only reads the PDF. Everything else is ordinary, predictable logic.'],
+      ['p', 'Tools like **n8n**, Make and Zapier, or a few hundred lines of Python, are how most AI automation is built.'],
+
+      ['h2', 'What is an AI agent?'],
+      ['p', 'An AI agent is a language model that is given a goal and a set of tools, and decides for itself which tool to use next. It looks at the result, decides again, and repeats until the job is done or it asks a person for help.'],
+      ['p', 'Ask a support agent “where is my order and can I change the address?” and it might look up the order, see it has not shipped, check the address-change policy, update the order and reply. A different question would take a different path. That freedom is what makes it an agent, and also what makes it harder to build safely.'],
+
+      ['h2', 'AI agents vs AI automation: what is the difference?'],
+      ['table', ['', 'AI automation', 'AI agent'], [
+        ['Who decides the steps', 'You, in advance', 'The model, at run time'],
+        ['Best for', 'Repeatable processes', 'Cases that each need different steps'],
+        ['Running cost', 'Low: one or two AI calls per run', 'Higher: many AI calls per task'],
+        ['Speed', 'Seconds', 'Seconds to minutes'],
+        ['Testing', 'Easy: same input, same path', 'Harder: needs test cases and guardrails'],
+        ['When it goes wrong', 'Fails at a known step', 'Can take an unexpected path'],
+        ['Examples', 'Invoice reading, lead routing, report generation', 'Support replies, research, code review'],
+      ]],
+
+      ['h2', 'Which one does my business need?'],
+      ['p', 'Answer three questions about the task you want to hand over:'],
+      ['ol', [
+        '**Are the steps the same every time?** If yes, build AI automation. It will be cheaper and more reliable.',
+        '**Does each case need judgement about what to do next?** If yes, an AI agent may be worth it, but only for that part.',
+        '**What happens if it gets one wrong?** If a mistake costs money or trust, keep a person approving the final step, whichever you choose.',
+      ]],
+      ['p', 'In practice the best systems are mostly automation with a small agent inside. The workflow handles the predictable 80%, and the agent handles only the cases that need reasoning.'],
+
+      ['h2', 'What does this look like in real projects?'],
+      ['ul', [
+        '**AI code review agent:** a bot that reviews every pull request in Gitea, reads the changed files, decides what else in the codebase it needs to look at, and leaves comments. It cut defects reaching production by about 80%.',
+        '**LLM test generator (automation):** a fixed pipeline that turns a feature description into test cases. Writing QA tests went from about an hour to about 5 minutes.',
+        '**RAG over documents (automation with AI search):** [AsOf](/insights/time-aware-rag-indian-gst-law) answers questions about changing tax rules and cites the exact source text, and the same pattern works for policies, contracts and manuals.',
+      ]],
+
+      ['h2', 'How do you keep an AI agent safe?'],
+      ['ul', [
+        '**Give it as few tools as possible.** An agent that can only read orders cannot refund one.',
+        '**Make risky actions need approval.** Refunds, emails to customers and deletions wait for a person to click yes.',
+        '**Log every step.** You should be able to see why it did what it did.',
+        '**Cite sources.** Answers built from your documents should link to the exact passage, so people can check them.',
+        '**Test with real cases before launch,** including the awkward ones.',
+      ]],
+
+      ['h2', 'How do you start?'],
+      ['p', 'Pick one task that takes your team hours every week and has clear inputs and outputs. Build that first, measure the time saved, then decide whether the next step needs an agent. Starting small keeps the cost low and tells you quickly whether AI is worth more investment.'],
+      ['p', 'I build AI agents and AI automation for small businesses and startups in the UK, US, UAE and India, working remotely, with everything running in your own accounts. [Tell me about your task](/contact) and I will tell you honestly which one you need, or whether you need AI at all.'],
+    ],
+    faq: [
+      ['Is an AI chatbot the same as an AI agent?', 'Not always. A chatbot answers questions in a conversation. It becomes an agent when it can also take actions with tools, such as looking up an order, booking a meeting or updating a record.'],
+      ['Can n8n build AI agents?', 'Yes. n8n has an AI Agent node that lets a language model choose between tools you connect, so the same workflow can mix fixed automation steps with agent steps.'],
+      ['Is AI automation cheaper than an AI agent?', 'Usually, yes. Automation makes one or two AI calls per run, while an agent may make many as it works out its next step, so it costs more to run and takes longer.'],
+      ['Do you build AI agents for businesses in the UK, US and UAE?', 'Yes. I work remotely with clients in the UK, US and UAE, with a full working-day overlap with the UAE, most of the UK day and US mornings for calls.'],
+    ],
+  },
+
+  {
     slug: 'signify-phone-presentation-remote-webrtc-hand-gestures',
     bg: '#ed4025', glyph: '✋',
     imageAlt: 'Illustration: a slide reading “Next slide”, a phone used as a laser pointer and a webcam tracking the joints of a hand',
@@ -162,9 +230,9 @@ export const ARTICLES = [
     bg: '#f197ea', glyph: '🧠', // home card colour and icon
     imageAlt: 'Illustration: three versions of a rule on a timeline, a pin on one date and an answer citing version 2',
     title: 'Time-aware RAG: how I built AsOf to answer “what was the GST rule on date X?”',
-    seoTitle: 'Time-Aware RAG for Indian GST Law: How AsOf Works | Pranav T',
-    description: 'Standard RAG often returns the wrong version of a changing law. How AsOf makes time part of retrieval with PostgreSQL date ranges and hybrid search.',
-    date: '2026-12-03', updated: '2026-12-03',
+    seoTitle: 'Time-Aware RAG: Stop AI Citing Outdated Rules | Pranav T',
+    description: 'Standard RAG often cites the wrong version of a changing law or policy. How AsOf makes time part of retrieval with PostgreSQL date ranges and hybrid search.',
+    date: '2026-12-03', updated: '2026-12-09',
     tags: ['RAG', 'AI', 'PostgreSQL', 'pgvector', 'GST', 'Legal tech'],
     repo: 'asof-time-aware-rag-gst',
     answer: 'A standard RAG pipeline retrieves the most similar text, so for versioned data like tax law it confidently cites a version that was not in force on the date asked. AsOf fixes this by making time part of retrieval: every chunk stores a validity date range, the date filter runs in SQL before the LLM sees anything, and every quote in an answer is checked against its source. On a 49-question benchmark it reached 64.1% answer accuracy versus 38.5% for a standard RAG, with 0% stale citations versus 28.6%.',
@@ -212,13 +280,14 @@ export const ARTICLES = [
       ['p', 'The whole stack runs on free tiers: Python, FastAPI, NVIDIA Nemotron for the LLM and embeddings, OpenRouter, and Neon Postgres.'],
 
       ['h2', 'Where else does this pattern apply?'],
-      ['p', 'Any versioned rulebook: RBI directions, SEBI circulars, insurance policy wordings, technical standards. Anywhere the right answer depends on the date, the date has to be part of retrieval, not something the model works out.'],
+      ['p', 'Any versioned rulebook: RBI directions, SEBI circulars, the UK FCA Handbook, US federal regulations, UAE VAT rules, insurance policy wordings, HR policies and technical standards. Anywhere the right answer depends on the date, the date has to be part of retrieval, not something the model works out.'],
       ['p', 'You won’t learn chunking, reranking or grounding properly from a diagram. Clone the repository, run `asof ask` in both modes, and see where the baseline breaks.'],
     ],
     faq: [
       ['What is time-aware RAG?', 'Retrieval-Augmented Generation that only retrieves text that was valid on a given date. Each chunk carries a validity range, and retrieval filters on it before the language model sees anything, so answers reflect the version in force on that date.'],
       ['Why not just tell the LLM the date in the prompt?', 'Because the model still sees every version and mixes them. Filtering by date in the database removes outdated versions before generation, so they cannot be cited.'],
       ['Can pgvector replace a dedicated vector database for RAG?', 'For many projects, yes. PostgreSQL with pgvector can run HNSW vector search, full-text search and date-range filters in one query, which keeps filtering and data in a single place.'],
+      ['Can you build a RAG system or AI chatbot over my company’s documents?', 'Yes. I build RAG search and AI chatbots over policies, contracts, manuals and knowledge bases for businesses in the UK, US, UAE and India, with citations on every answer and the data kept in your own cloud account.'],
     ],
   },
 
