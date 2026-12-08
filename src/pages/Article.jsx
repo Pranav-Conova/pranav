@@ -10,10 +10,11 @@ import { fmt, tokens, lang, LOCALES } from '../i18n';
 /* One article: breadcrumb, title, short answer first (what search and AI tools quote),
    the body, an FAQ, an author box and the other articles. */
 
-// inline `code` and **bold**
-const inline = text => text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) =>
+// inline `code`, **bold** and [links](/path)
+const inline = text => text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) =>
   part.startsWith('`') ? <code key={i}>{part.slice(1, -1)}</code>
     : part.startsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong>
+    : part.startsWith('[') ? (([, t, to]) => <TLink key={i} to={to}>{t}</TLink>)(part.match(/^\[([^\]]+)\]\(([^)]+)\)$/))
       : <Fragment key={i}>{part}</Fragment>);
 
 // works for any script: letters and digits of every language stay, the rest become dashes
