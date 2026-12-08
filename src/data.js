@@ -144,7 +144,7 @@ export const STEP_CARDS = [
 export const STEPS_LOOP = [6, 3]; // Iterate goes back to Design
 
 // the contact letter's "I need ..." options; state holds the index, so it survives a language change
-export const NEEDS = ['a landing page', 'a web app', 'an e-commerce store', 'an AI or automation project', 'help with an existing project', 'something custom'];
+export const NEEDS = ['a landing page', 'a web app', 'an e-commerce store', 'an AI or automation project', 'help with an existing project', 'something custom', 'a full-time role (hiring)'];
 
 export const FAQ = [
   ['How fast can you start?', "Usually within a week. Small projects like landing pages can start in 2–3 days. I'll tell you my real availability on our first call."],
@@ -152,6 +152,7 @@ export const FAQ = [
   ['Do you build AI agents and AI automation?', 'Yes. I build AI agents that work inside your tools, RAG search over your documents with citations, and AI automation with n8n and Python. Recent examples: an AI code-review agent that cut defects by 80% and an LLM test generator that took QA writing from an hour to 5 minutes.'],
   ['Can I hire you as a freelance web developer?', 'Yes. I build websites, landing pages, online stores and web apps end to end, from design to deployment, for startups and small businesses in the UK, US, UAE and India.'],
   ['Do you work with clients in the UK, US and UAE?', 'Yes, most of my freelance work is remote. India is 1.5 hours ahead of the UAE, so we share almost the whole working day. I overlap with UK mornings and early afternoons, and with US East Coast mornings for calls. Payment is by bank transfer, PayPal or Wise.'],
+  ['Are you open to full-time jobs?', 'Yes. Alongside freelance work, I am open to full-time Software Engineer, AI Engineer and Full Stack Developer roles, remote or on-site, and I can join immediately. I have over a year of experience as a Software Engineer at Nucore Software Solutions, where I led a multi-tenant platform, built AI developer tools and twice won the AI Excellence Champion award. Email or WhatsApp me for my CV.'],
   ['What tech do you use?', 'Whatever fits the job. Most often TypeScript, React, Python (FastAPI), Go, PostgreSQL, AWS and Render. For AI: LLM APIs, pgvector and RAG pipelines.'],
   ['Can you work with my existing codebase?', 'Yes. I start with a short paid audit so I understand your code before I change it, then fix or extend it.'],
   ['How do I pay for a project?', '50% upfront and 50% on delivery, or split into milestones for bigger builds. Bank transfer, PayPal and Wise.'],
@@ -190,12 +191,12 @@ export const PAGES = {
     description: 'Selected projects by Pranav T: the OLD.REPORT clothing store, the SBM Cargo website, ppt-remote, AsOf GST RAG and Video Reverse Engineer.' },
   '/services': { title: 'Website Design, Development & AI Automation | Pranav T',
     description: 'Website design and development, e-commerce, web apps, AI agents, AI chatbots, RAG and AI automation (n8n) for UK, US and UAE businesses. One developer.' },
-  '/about': { title: 'About Pranav T — Web Developer & AI Engineer',
-    description: 'Pranav T is a full stack web developer and AI engineer in Kerala, India: websites, APIs, AI agents and automation, for clients in the UK, US and UAE.' },
+  '/about': { title: 'About Pranav T — Software Engineer & AI Engineer',
+    description: 'Pranav T is a software engineer and AI engineer in Kerala, India: full stack, AI agents, RAG and automation. Open to full-time roles; joins immediately.' },
   '/insights': { title: 'Insights on AI Agents, RAG and Web Development | Pranav T',
     description: 'Practical write-ups on AI agents vs AI automation, time-aware RAG, scaling WebSockets on Kubernetes and how containers share a kernel. By Pranav T.' },
   '/contact': { title: 'Contact — Hire a Web & AI Developer | Pranav T',
-    description: 'Hire a freelance web developer and AI developer from the UK, US or UAE. Tell me about your website, AI agent or automation project; I reply fast.' },
+    description: 'Hire a freelance web and AI developer, or a full-time Software Engineer or AI Engineer who can join immediately. Tell me about your project or role.' },
 };
 
 /* ---------- About page (layout follows doko's about page; the words are mine) ---------- */
@@ -204,7 +205,7 @@ export const ABOUT_PAGE = {
     label: 'About me',
     title: 'Solo on purpose.',
     intro: "The best work comes from one person who is deeply involved. That's why I work alone. And I chose it.",
-    facts: ['Kozhikode, Kerala, and remote worldwide', 'One developer, from design to deployment', 'Building since 2021'],
+    facts: ['Kozhikode, Kerala, and remote worldwide', 'One developer, from design to deployment', 'Open to full-time roles · Immediate joiner'],
   },
   manifesto: {
     label: 'Why I do this',
@@ -249,7 +250,7 @@ export const EXPERIENCE = [
   { year: '2026', items: [
     'Won the AI Excellence Champion award at Nucore twice, in Q1 and in October, for driving AI adoption.',
     'Shipped open-source tools: Video Reverse Engineer, ppt-remote, AsOf (a time-aware RAG for Indian GST law) and an AI code reviewer for Gitea. Contributor to Penpot, the open-source design platform.',
-    'Wrapped up at Nucore in October to freelance full time. Which is where you come in.',
+    'Wrapped up at Nucore in October. Now freelancing, and open to full-time Software Engineer, AI Engineer and Full Stack Developer roles, available to join immediately. Which is where you come in.',
   ] },
 ];
 
