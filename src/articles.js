@@ -75,7 +75,7 @@ export const ARTICLES = [
       ['Is an AI chatbot the same as an AI agent?', 'Not always. A chatbot answers questions in a conversation. It becomes an agent when it can also take actions with tools, such as looking up an order, booking a meeting or updating a record.'],
       ['Can n8n build AI agents?', 'Yes. n8n has an AI Agent node that lets a language model choose between tools you connect, so the same workflow can mix fixed automation steps with agent steps.'],
       ['Is AI automation cheaper than an AI agent?', 'Usually, yes. Automation makes one or two AI calls per run, while an agent may make many as it works out its next step, so it costs more to run and takes longer.'],
-      ['Do you build AI agents for businesses in the UK, US and UAE?', 'Yes. I work remotely with clients in the UK, US and UAE, with a full working-day overlap with the UAE, most of the UK day and US mornings for calls.'],
+      ['Do you build AI agents for businesses in the UK, US and UAE?', 'Yes. I work remotely with clients in the UK, US and UAE, with almost a full working-day overlap with the UAE, UK mornings and early afternoons, and US mornings for calls.'],
     ],
   },
 
