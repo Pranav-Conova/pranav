@@ -61,7 +61,9 @@ function build(l) {
   const contact = { '@type': 'ContactPoint', contactType: 'sales', email: D.CONTACT_EMAIL, telephone: D.CONTACT_PHONE, url: LINKS.whatsapp,
     areaServed: served, availableLanguage: ['English', 'Malayalam', 'Hindi'] };
   const person = {
-    '@type': 'Person', '@id': absIn('/#person', DEFAULT), name: SITE.name, jobTitle: SITE.role, url: abs('/'), image: LINKS.avatar,
+    '@type': 'Person', '@id': absIn('/#person', DEFAULT), name: SITE.name, jobTitle: 'Software Engineer', url: abs('/'), image: LINKS.avatar,
+    description: 'Software engineer and AI engineer (full stack, AI agents, RAG, automation). Freelancing for clients in the UK, US and UAE, and open to full-time Software Engineer, AI Engineer and Full Stack Developer roles; available to join immediately.',
+    hasOccupation: ['Software Engineer', 'AI Engineer', 'Full Stack Developer'].map(name => ({ '@type': 'Occupation', name, occupationalCategory: '15-1252.00' })),
     sameAs: D.SOCIALS.filter(([n]) => n !== 'WhatsApp').map(([, u]) => u), knowsAbout: STACK, email: 'mailto:' + D.CONTACT_EMAIL, telephone: D.CONTACT_PHONE,
     contactPoint: contact,
     address: { '@type': 'PostalAddress', addressLocality: 'Kozhikode', addressRegion: 'Kerala', addressCountry: 'IN' },
@@ -261,7 +263,7 @@ fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI
 const llms = [
   `# ${SITE.name}`, '',
   `> ${PAGES['/'].description}`, '',
-  `Pranav T is a freelance software engineer based in ${D.LOCATION}, working remotely with clients in the United Kingdom, the United States, the United Arab Emirates and India. He does website design and development, online stores, web apps, REST APIs, AI agents and AI automation (RAG, n8n, LLM tools, MCP), from first sketch to deployment. Contact: ${D.CONTACT_EMAIL}, phone and WhatsApp ${D.CONTACT_PHONE}. The site is available in ${LANGS.map(c => LOCALES[c].name).join(', ')}.`, '',
+  `Pranav T is a freelance software engineer based in ${D.LOCATION}, working remotely with clients in the United Kingdom, the United States, the United Arab Emirates and India. He does website design and development, online stores, web apps, REST APIs, AI agents and AI automation (RAG, n8n, LLM tools, MCP), from first sketch to deployment. He is also open to full-time Software Engineer, AI Engineer and Full Stack Developer roles (remote or on-site) and can join immediately; he was previously a Software Engineer at Nucore Software Solutions (2025–2026). Contact: ${D.CONTACT_EMAIL}, phone and WhatsApp ${D.CONTACT_PHONE}. The site is available in ${LANGS.map(c => LOCALES[c].name).join(', ')}.`, '',
   '## Pages',
   ...Object.entries(PAGES).map(([r, m]) => `- [${m.title}](${absIn(r, DEFAULT)}): ${m.description}`), '',
   '## Articles',
