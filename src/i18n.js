@@ -10,8 +10,6 @@ export const LOCALES = {
   fr: { name: 'Français', og: 'fr_FR', intl: 'fr-FR' },
   de: { name: 'Deutsch', og: 'de_DE', intl: 'de-DE' },
   mi: { name: 'Te Reo Māori', og: 'mi_NZ', intl: 'mi-NZ' },
-  hi: { name: 'हिन्दी', og: 'hi_IN', intl: 'hi-IN', words: true },
-  ar: { name: 'العربية', og: 'ar_AR', intl: 'ar-u-nu-latn', dir: 'rtl', words: true },
 };
 export const CODES = Object.keys(LOCALES);
 export const DEFAULT = 'en';
