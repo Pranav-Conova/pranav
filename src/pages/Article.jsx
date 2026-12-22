@@ -14,7 +14,7 @@ import { fmt, tokens, lang, LOCALES } from '../i18n';
 const inline = text => text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g).map((part, i) =>
   part.startsWith('`') ? <code key={i}>{part.slice(1, -1)}</code>
     : part.startsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong>
-    : part.startsWith('[') ? (([, t, to]) => <TLink key={i} to={to}>{t}</TLink>)(part.match(/^\[([^\]]+)\]\(([^)]+)\)$/))
+    : part.startsWith('[') ? (([, t, to]) => /^https?:/.test(to) ? <a key={i} href={to} target="_blank" rel="noreferrer">{t}</a> : <TLink key={i} to={to}>{t}</TLink>)(part.match(/^\[([^\]]+)\]\(([^)]+)\)$/))
       : <Fragment key={i}>{part}</Fragment>);
 
 // works for any script: letters and digits of every language stay, the rest become dashes

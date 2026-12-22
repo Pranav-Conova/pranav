@@ -12,6 +12,94 @@
 
 export const ARTICLES = [
   {
+    slug: 'kubernetes-pod-own-kernel-research',
+    bg: '#6130eb', glyph: '🛡️',
+    imageAlt: 'Illustration: one pod on the shared host kernel next to pods that each have their own kernel',
+    title: 'Giving a Kubernetes pod its own kernel: what the research says',
+    seoTitle: 'Kubernetes Pod Kernel Isolation: the Research | Pranav T',
+    description: 'What published studies of gVisor, Kata Containers and Firecracker found about isolation and overhead, and how to use a sandboxed runtime in Kubernetes.',
+    date: '2026-12-23', updated: '2026-12-23',
+    tags: ['Kubernetes', 'Linux', 'Containers', 'Research', 'Security'],
+    answer: 'You can give a pod a separate kernel layer with Kata Containers (a lightweight virtual machine with its own Linux kernel) or gVisor (a user-space kernel). Published studies find that this has a real cost, mostly in system calls, files and networking, that depends heavily on the workload. One study also found that a sandbox does not necessarily run less host kernel code, so “more layers” is not automatically “less exposed kernel”.',
+    body: [
+      ['p', 'Ordinary pods [share the node’s kernel](/insights/do-kubernetes-pods-have-their-own-kernel). Here is what researchers measured when that kernel is put behind another layer.'],
+
+      ['h2', 'What does gVisor cost?'],
+      ['p', '[The True Cost of Containing](https://www.usenix.org/conference/hotcloud19/presentation/young) (Young and others, University of Wisconsin-Madison, HotCloud 2019) compared gVisor with runc, the usual container runtime:'],
+      ['table', ['Operation', 'Result for gVisor'], [
+        ['Simple system call', 'At least 2.8 times slower than native (runc: 32% slower)'],
+        ['Opening and closing a file on an external tmpfs', '216 times slower than runc'],
+        ['The same on gVisor’s internal tmpfs', '12 times slower than runc'],
+        ['Python module imports, external tmpfs', 'Usually 2 to 4 times slower than runc'],
+        ['1 GB download, KVM mode', 'About 34% of the throughput of the alternatives'],
+      ]],
+      ['note', 'These numbers describe gVisor as it was in 2019. It has changed a lot since, including its file system layer and the way it intercepts system calls. Use them to see where overhead appears, not how big it is today.'],
+
+      ['h2', 'Does a sandbox use less of the host kernel?'],
+      ['p', 'Not necessarily. [Blending Containers and Virtual Machines](https://pages.cs.wisc.edu/~swift/papers/vee20-isolation.pdf) (Anjali, Caraza-Harter and Swift, VEE 2020) traced which lines of Linux ran under each platform for the same microbenchmarks:'],
+      ['table', ['Platform', 'Share of kernel lines executed'], [
+        ['Native Linux', '7.83%'],
+        ['Firecracker microVM', '9.59%'],
+        ['Linux containers (LXC)', '11.23%'],
+        ['gVisor', '11.31%'],
+      ]],
+      ['p', 'gVisor moves much of the work into its own kernel, yet still ran about as much host code as plain containers. Lines executed is not the same as risk, and the authors say the security meaning needs study with richer workloads. They tested Firecracker, not Kata Containers, although Kata can use Firecracker as its hypervisor.'],
+
+      ['h2', 'Kata Containers or gVisor?'],
+      ['p', 'A 2022 study in Cluster Computing, [Performance and isolation analysis of RunC, gVisor and Kata Containers runtimes](https://www.researchgate.net/publication/358043994_Performance_and_isolation_analysis_of_RunC_gVisor_and_Kata_Containers_runtimes), reports that runc and Kata had less overhead, while gVisor lost much more on I/O and system calls but isolated best. A [Kubernetes comparison on IEEE Xplore](https://ieeexplore.ieee.org/document/9285946/) found that gVisor deployed containers up to 2 times faster than Kata, while Kata ran them up to 1.6 times faster than gVisor, and runc beat both by up to 5 times.'],
+      ['p', 'So measure your own workload. Code that mostly computes will behave very differently from code that opens thousands of files.'],
+
+      ['h2', 'How do you use one in Kubernetes?'],
+      ['p', 'Install the runtime on the node, create a RuntimeClass and name it in the pod. For gVisor:'],
+      ['code', 'apiVersion: node.k8s.io/v1\nkind: RuntimeClass\nmetadata:\n  name: gvisor\nhandler: runsc\n---\napiVersion: v1\nkind: Pod\nmetadata:\n  name: sandboxed\nspec:\n  runtimeClassName: gvisor\n  containers:\n    - name: app\n      image: nginx', 'yaml'],
+      ['p', 'The node needs `runsc` and its containerd handler first. Kata Containers has a Helm chart, `kata-deploy`, that installs the runtime and creates its RuntimeClasses. Kata needs hardware virtualisation, so cloud VMs need nested virtualisation.'],
+      ['code', 'helm install kata-deploy oci://ghcr.io/kata-containers/kata-deploy-charts/kata-deploy \\\n  --namespace kata-system --create-namespace', 'bash'],
+      ['p', 'Check the result with `kubectl exec <pod> -- dmesg` for gVisor, which mentions gVisor, or `uname -r` for Kata, which normally differs from the node’s kernel.'],
+    ],
+    faq: [
+      ['Is gVisor a virtual machine?', 'No. It is a user-space kernel that handles the application’s system calls. It does not boot a guest Linux kernel.'],
+      ['Is a sandboxed runtime always slower?', 'Expect some overhead, but its size depends on the workload. The studies above found it mainly around system calls, files, memory allocation and networking.'],
+      ['Should every pod use one?', 'Usually not. Use it for untrusted or multi-tenant code and keep the default runtime for services you trust.'],
+    ],
+  },
+
+  {
+    slug: 'research-behind-copying-a-video-edit',
+    bg: '#ed4025', glyph: '✂️',
+    imageAlt: 'Illustration: the cuts of one video copied onto a new set of clips, lined up with the beats of a song',
+    title: 'The research behind copying a video edit: cuts, beats and transitions',
+    seoTitle: 'Research Behind Copying a Video Edit | Pranav T',
+    description: 'The papers on beat tracking, shot detection and transition choice that matter if you want to turn a Reel or TikTok edit into a template for your own clips.',
+    date: '2026-12-23', updated: '2026-12-23',
+    tags: ['Video', 'Computer vision', 'Audio', 'Research'],
+    repo: 'video-reverse-engineer',
+    answer: 'Copying an edit means solving three problems: finding the beats in the music, finding where each shot changes, and describing or choosing the transitions. My tool editast finds beats with the dynamic programming method Daniel Ellis published in 2007, and finds shots with classical image comparison rather than a neural network. Newer research uses deep learning for shot detection and transition choice.',
+    body: [
+      ['h2', 'How does a computer find the beat?'],
+      ['p', '[Beat Tracking by Dynamic Programming](https://hajim.rochester.edu/ece/sites/zduan/teaching/ece472/reading/Ellis_2007.pdf) (Ellis, Journal of New Music Research, 2007) asks for beat times that do two things at once: fall where the audio has a strong onset, and stay evenly spaced at an estimated tempo. Dynamic programming finds the best sequence for that score without trying every combination.'],
+      ['p', 'The paper is open about the limits. It assumes one steady tempo, can lock onto off-beats or the wrong metrical level, and keeps placing beats through silence.'],
+      ['p', '[editast](/insights/video-reverse-engineer-viral-edit-to-code) uses this method and adds checks around it: it weights low frequencies so kicks count for more than hi-hats, compares half and double tempo, trims beats in silent stretches at the start and end, and snaps each beat to a nearby onset.'],
+
+      ['h2', 'How do you find where one shot ends?'],
+      ['p', 'Comparing neighbouring frames works for hard cuts, but flashes, zooms and dissolves fool a naive version. editast compares small normalised thumbnails and compensates for motion before deciding.'],
+      ['p', 'The learned alternative is [TransNet V2](https://arxiv.org/abs/2008.04838) (Souček and Lokoč, 2020), a neural network for shot transition detection. [AutoShot](https://arxiv.org/abs/2304.06116) (Zhu and others, CVPR workshops 2023) argues that short videos are a different problem, releases a dataset of 853 of them, and reports an F1 score 4.2% higher than TransNet V2 on it.'],
+      ['p', 'The editast repository has no benchmark against either, so its accuracy figures cannot be compared with theirs.'],
+
+      ['h2', 'Can software choose the transitions?'],
+      ['p', '[AutoTransition](https://arxiv.org/abs/2207.13479) (Shen and others, ECCV 2022) recommends a transition for each pair of shots from the footage and the audio, learning from publicly available video templates. editast does something narrower: it detects the transitions an editor already chose, so you can reuse them.'],
+
+      ['h2', 'How do you try it on your own clips?'],
+      ['code', 'pip install "editast[ocr,fetch]"\neditast analyze viral.mp4\neditast render out/viral/viral.edit.json \\\n  --clips my_footage/ --music my_song.mp3 --fit -o mine.mp4', 'bash'],
+      ['p', '`--fit` moves the cuts onto your song’s beats and lines up the drops. Check the result by ear, and use only footage and music you are allowed to use.'],
+    ],
+    faq: [
+      ['Which beat tracking algorithm does editast use?', 'The dynamic programming method from Ellis (2007), with extra checks for tempo level and timing.'],
+      ['Does editast use deep learning to find cuts?', 'No. It compares normalised thumbnails with motion compensation, and runs on a CPU.'],
+      ['Can I copy a video edit legally?', 'This is not legal advice. Reusing the timing of an edit is different from reusing someone’s footage or music, so use your own clips and licensed audio, and check the rules that apply to you.'],
+    ],
+  },
+
+  {
     slug: 'ai-agents-vs-ai-automation-for-business',
     bg: '#d3ff43', glyph: '🤖',
     imageAlt: 'Illustration: a fixed automation pipeline of three steps next to an AI agent choosing between tools, and a question asking which one a business needs',
